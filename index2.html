@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gotsiridze M Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/873/873133.png">
+<style>
+  * { box-sizing: border-box; }
+
+  /* One set of design values for the whole page */
+  :root {
+    --radius: 12px;
+    --control-h: 46px;
+    --gap: 16px;
+
+    --glass: rgba(255, 255, 255, 0.14);
+    --glass-hover: rgba(255, 255, 255, 0.22);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-border-hover: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    --blur: blur(12px) saturate(140%);
+
+    --display: 'Fraunces', Georgia, serif;
+    --accent: #f0b35a;
+    --selected-bg: rgba(240, 179, 90, 0.32);
+    --selected-border: rgba(248, 205, 140, 0.95);
+    --selected-shadow: 0 4px 20px rgba(240, 179, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    --focus-shadow: 0 0 0 3px rgba(240, 179, 90, 0.35), 0 4px 20px rgba(240, 179, 90, 0.25);
+  }
+
+  body {
+    margin: 0;
+    padding: 25px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: -15px;
+    left: -15px;
+    width: calc(100% + 30px);
+    height: calc(100% + 30px);
+    background-image: url("https://planner5d.com/blog/content/images/2026/08/how-to-style-a-modern-apartment-cover.webp");
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px) grayscale(60%) brightness(40%);
+    z-index: -1;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 480px at 50% -8%, rgba(240, 179, 90, 0.30), transparent 65%),
+      linear-gradient(180deg, rgba(12, 9, 6, 0.10), rgba(12, 9, 6, 0.60));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ---------- Base look: EVERY control, card and button shares this ---------- */
+  .glass-input,
+  .date-field input[type="date"],
+  .apartment-field select,
+  .about-field textarea,
+  .chip span,
+  .duration-card,
+  .consent,
+  .send-btn,
+  .banner,
+  .site-header {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    color-scheme: dark;
+    min-height: var(--control-h);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--glass-shadow);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    transition: all .2s ease;
+  }
+
+  /* Hover (interactive things only) */
+  .glass-input:hover,
+  .date-field input[type="date"]:hover,
+  .apartment-field select:hover,
+  .about-field textarea:hover,
+  .chip:hover span,
+  .duration-card:hover,
+  .consent:hover {
+    background-color: var(--glass-hover);
+    border-color: var(--glass-border-hover);
+  }
+
+  /* Typing focus */
+  .glass-input:focus,
+  .date-field input[type="date"]:focus,
+  .apartment-field select:focus,
+  .about-field textarea:focus {
+    outline: none;
+    border-color: var(--selected-border);
+    box-shadow: var(--focus-shadow);
+  }
+
+  /* Selected state (chips, lease cards, consent cards) */
+  .chip input:checked + span,
+  .duration-card:has(input:checked),
+  .consent:has(input:checked) {
+    background: var(--selected-bg);
+    border-color: var(--selected-border);
+    box-shadow: var(--selected-shadow);
+  }
+
+  /* Keyboard focus ring */
+  .chip input:focus-visible + span,
+  .duration-card:has(input:focus-visible),
+  .consent:has(input:focus-visible),
+  .send-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  /* ---------- Layout: one spacing rhythm ---------- */
+  form {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .row { display: flex; gap: 10px; width: 100%; }
+  @media (max-width: 460px) { .row { flex-direction: column; } }
+
+  /* Single-line text fields */
+  .glass-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 14px;
+    text-align: center;
+  }
+  .glass-input::placeholder,
+  .about-field textarea::placeholder { color: rgba(255, 255, 255, 0.6); }
+  .glass-input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+
+  /* ---------- Labels and legends ---------- */
+  .date-field label,
+  .about-field label,
+  .choice-field legend,
+  .duration-field legend {
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .date-field, .about-field { display: flex; flex-direction: column; gap: 8px; }
+  .choice-field, .duration-field { border: 0; padding: 0; margin: 0; min-width: 0; width: 100%; }
+  .choice-field legend, .duration-field legend { margin: 0 auto 8px; }
+
+  /* ---------- Chips (gender, contact method) ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: relative; cursor: pointer; flex: 1 1 calc(33.333% - 10px); }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  /* ---------- Date + apartment ---------- */
+  .date-field input[type="date"] {
+    display: block;
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 14px;
+    text-align: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .date-field input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer; opacity: 0.85; padding: 4px; border-radius: 6px;
+  }
+  .date-field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1; background: rgba(255, 255, 255, 0.2);
+  }
+  .apartment-field select {
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 44px;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+  .apartment-field select option { background: #1b2638; color: #fff; }
+  .apartment-field select optgroup { background: #1b2638; color: #8fc8ff; font-style: normal; font-weight: 700; }
+  .apartment-field select option:disabled { color: #8a97a8; }
+
+  /* ---------- Lease duration cards ---------- */
+  .duration-field { display: grid; gap: 10px; }
+  .duration-field legend { grid-column: 1 / -1; }
+  .duration-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .duration-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .duration-card .price { margin-left: auto; font-weight: 700; }
+
+  /* ---------- About textarea ---------- */
+  .about-field textarea {
+    width: 100%;
+    height: auto;
+    min-height: 120px;
+    padding: 14px;
+    line-height: 1.5;
+    text-align: left;
+    resize: vertical;
+  }
+
+  /* ---------- Consent cards ---------- */
+  .consent-list { display: flex; flex-direction: column; gap: 10px; }
+  .consent {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+  .consent input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .consent .box {
+    flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px;
+    border-radius: 7px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    display: grid; place-items: center;
+    transition: all .2s ease;
+  }
+  .consent .box::after {
+    content: "";
+    width: 6px; height: 11px;
+    border: solid #0b1a2b; border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0);
+    margin-top: -2px;
+    transition: transform .15s ease;
+  }
+  .consent input:checked ~ .box { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px rgba(240, 179, 90, 0.55); }
+  .consent input:checked ~ .box::after { transform: rotate(45deg) scale(1); }
+  .consent .req { color: #ff6b6b; font-weight: 700; }
+
+  /* ---------- Send button: same glass, in the selected blue ---------- */
+  .send-btn {
+    width: 100%;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--selected-bg);
+    border-color: var(--selected-border);
+    box-shadow: var(--selected-shadow);
+  }
+  .send-btn:hover { filter: brightness(1.15); }
+  .send-btn:active { transform: translateY(1px); }
+  .send-btn:disabled { opacity: 0.65; cursor: wait; filter: none; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    margin: 0 0 25px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+  }
+  .site-title {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .site-title-top {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .site-title-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+  .site-title-main img { height: 1em; width: auto; }
+  .site-logo {
+    flex: 0 0 auto;
+    width: 120px;
+    height: auto;
+    border-radius: 10px;
+  }
+  @media (max-width: 460px) {
+    .site-header { padding: 12px 16px; }
+    .site-title-main { font-size: 24px; }
+    .site-logo { width: 90px; }
+  }
+
+  /* ---------- Design pass: hero, panels, warm accent ---------- */
+  form { gap: 20px; }
+
+  /* Header floats on the photo instead of sitting in a card */
+  .site-header {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    min-height: 0;
+    padding: 0 4px;
+    margin-bottom: 18px;
+  }
+  .site-title { text-transform: none; gap: 2px; }
+  .site-title-top {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0;
+    color: #f6d9a8;
+  }
+  .site-title-main {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 46px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  .site-title-main img { height: 0.8em; }
+  .site-logo {
+    width: 150px;
+    border-radius: 0;
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5));
+  }
+  @media (max-width: 460px) {
+    .site-title-main { font-size: 34px; }
+    .site-title-top { font-size: 18px; }
+    .site-logo { width: 104px; }
+  }
+
+  /* Banner becomes a small amber pill */
+  .banner {
+    min-height: 0;
+    padding: 8px 22px;
+    margin: 0 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffe2b0;
+    background: rgba(240, 179, 90, 0.14);
+    border-color: rgba(240, 179, 90, 0.55);
+    box-shadow: none;
+  }
+
+  /* Panels give the form structure and depth */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: 24px 22px;
+    border-radius: 22px;
+    background: rgba(16, 12, 9, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .panel-title {
+    margin: 0 0 4px;
+    text-align: left;
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .panel-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .apartment-field select optgroup { color: #f3c57d; }
+  .duration-card .price {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffd9a0;
+  }
+
+  /* Send: the one solid, glowing element */
+  .send-btn {
+    min-height: 54px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2a1805;
+    background: linear-gradient(135deg, #f8cc84, #e09530);
+    border-color: rgba(255, 232, 190, 0.8);
+    box-shadow: 0 12px 30px rgba(224, 149, 48, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    text-shadow: none;
+  }
+  .send-btn:hover { filter: brightness(1.06); box-shadow: 0 16px 38px rgba(224, 149, 48, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+
+  /* ---------- Custom apartment dropdown (matches the glass design) ---------- */
+  .dd { position: relative; }
+  .dd select {
+    position: absolute; left: 0; bottom: 0;
+    width: 100%; height: var(--control-h);
+    opacity: 0; pointer-events: none;
+  }
+  .dd-btn {
+    position: relative;
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 44px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--glass-shadow);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .dd-btn:hover { background: var(--glass-hover); border-color: var(--glass-border-hover); }
+  .dd-btn:focus-visible,
+  .dd.open .dd-btn { outline: none; border-color: var(--selected-border); box-shadow: var(--focus-shadow); }
+  .dd-btn::after {
+    content: "";
+    position: absolute; right: 18px; top: 50%;
+    width: 8px; height: 8px;
+    border: solid #fff; border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform .2s ease;
+  }
+  .dd.open .dd-btn::after { transform: translateY(-30%) rotate(-135deg); }
+
+  .dd-list {
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+    z-index: 20;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 8px;
+    text-align: left;
+    border-radius: 16px;
+    background: rgba(22, 16, 11, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .dd-list[hidden] { display: none; }
+  .dd-group {
+    padding: 10px 12px 4px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    color: #f3c57d;
+  }
+  .dd-opt {
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .dd-opt:hover, .dd-opt.active { background: rgba(255, 255, 255, 0.14); }
+  .dd-opt[aria-selected="true"] { background: var(--selected-bg); box-shadow: inset 0 0 0 1px var(--selected-border); }
+  /* keep the open list above the panels below it */
+  .panel:has(.dd.open) { position: relative; z-index: 5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h2 class="site-title">
+      <span class="site-title-top">Apartments on</span>
+      <span class="site-title-main">Gotsiridze <img src="https://cdn.freebiesupply.com/logos/large/2x/metro-moscow-logo-svg-vector.svg" alt="M" /></span>
+    </h2>
+    <img class="site-logo"
+         src="https://static.vecteezy.com/system/resources/thumbnails/072/705/413/small/modern-isometric-3d-apartment-building-render-with-green-land-and-trees-png.png"
+         alt="logo" />
+  </header>
+
+  <h1 class="banner">Leave Your Details Here:</h1>
+
+  <form id="applyForm">
+
+    <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
+    <input type="hidden" name="subject" value="New application - Apartments on Gotsiridze M">
+    <input type="hidden" name="from_name" value="Gotsiridze M Estate Website">
+
+    <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
+    <section class="panel">
+    <h3 class="panel-title">About you</h3>
+
+    <div class="row">
+      <input class="glass-input" type="text" name="name" placeholder="Name Lastname" autocomplete="name" required />
+      <input class="glass-input" type="number" name="Age" placeholder="Your Age" required />
+    </div>
+
+    <div class="row">
+      <input class="glass-input" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
+      <input class="glass-input" type="email" name="email" placeholder="E-mail" autocomplete="email" required />
+    </div>
+
+    <div class="row">
+      <input class="glass-input" type="text" name="country" placeholder="Country Of Origin" autocomplete="country-name" required />
+    </div>
+
+    <fieldset class="choice-field">
+      <legend>Choose Gender:</legend>
+      <div class="chips">
+        <label class="chip">
+          <input type="radio" name="gender" value="Female" required>
+          <span>Female</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="gender" value="Male">
+          <span>Male</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="choice-field">
+      <legend>How We Can Contact You:</legend>
+      <div class="chips">
+        <label class="chip">
+          <input type="radio" name="contact_method" value="WhatsApp" required>
+          <span>WhatsApp</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="contact_method" value="Telegram">
+          <span>Telegram</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="contact_method" value="E-mail">
+          <span>E-mail</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="contact_method" value="Viber">
+          <span>Viber</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="contact_method" value="Signal">
+          <span>Signal</span>
+        </label>
+      </div>
+    </fieldset>
+
+    </section>
+
+    <section class="panel">
+    <h3 class="panel-title">Your stay</h3>
+
+    <div class="date-field">
+      <label for="arrival">Date of Arrival</label>
+      <input type="date" id="arrival" name="arrival_date" required />
+    </div>
+
+    <div class="date-field apartment-field">
+      <label for="apartment">Choose Apartment</label>
+      <select id="apartment" name="apartment" required>
+        <option value="" disabled selected>Choose Apartment</option>
+        <optgroup label="Block B">
+          <option value="B-4F">4th Floor - 1 Bedroom - 57m²</option>
+          <option value="B-14F">14th Floor - 1 Bedroom - 57m²</option>
+        </optgroup>
+        <optgroup label="Block A">
+          <option value="A-6F">6th Floor - 1 Bedroom - 61m²</option>
+        </optgroup>
+        <optgroup label="Block 23A">
+          <option value="23A-8F">8th Floor - 1 Bedroom - 49m²</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <fieldset class="duration-field">
+      <legend>Choose Lease Duration</legend>
+
+      <label class="duration-card">
+        <input type="radio" name="duration_of_stay" value="6 Months - $700/month" required>
+        <span class="months">6 Months Lease</span>
+        <span class="price">$700 / month</span>
+      </label>
+
+      <label class="duration-card">
+        <input type="radio" name="duration_of_stay" value="12 Months - $675/month">
+        <span class="months">12 Months Lease</span>
+        <span class="price">$675 / month</span>
+      </label>
+
+      <label class="duration-card">
+        <input type="radio" name="duration_of_stay" value="18 Months - $650/month">
+        <span class="months">18 Months Lease</span>
+        <span class="price">$650 / month</span>
+      </label>
+
+      <label class="duration-card">
+        <input type="radio" name="duration_of_stay" value="24 Months - $625/month">
+        <span class="months">24 Months Lease</span>
+        <span class="price">$625 / month</span>
+      </label>
+
+      <label class="duration-card">
+        <input type="radio" name="duration_of_stay" value="30+ Months - $600/month">
+        <span class="months">30+ Months Lease</span>
+        <span class="price">$600 / month</span>
+      </label>
+    </fieldset>
+
+    </section>
+
+    <section class="panel">
+    <h3 class="panel-title">Almost done</h3>
+
+    <div class="about-field">
+      <label for="about">Tell Us About Yourself</label>
+      <textarea id="about" name="about" rows="5" placeholder="Hobbies, interests, etc." required></textarea>
+    </div>
+
+    <div class="consent-list">
+      <label class="consent">
+        <input type="checkbox" name="authorize_release" value="Yes" required />
+        <span class="box"></span>
+        <span class="text">I authorize the release of my information to the apartment owner(s). <span class="req">*</span></span>
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" name="confirm_accuracy" value="Yes" required />
+        <span class="box"></span>
+        <span class="text">I'm accountable for the accuracy and veracity of all disclosed information. <span class="req">*</span></span>
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" name="agree_future_contact" value="Yes" />
+        <span class="box"></span>
+        <span class="text">I agree to be contacted regarding future opportunities and proposals.</span>
+      </label>
+    </div>
+
+    <div id="content">
+      <button id="sendBtn" class="send-btn" type="button" onclick="sendForm()">Send</button>
+    </div>
+    </section>
+  </form>
+
+<script>
+// Custom apartment dropdown. The real <select> stays in the form (hidden),
+// so validation and the submitted value work exactly as before.
+(function () {
+    var sel = document.getElementById("apartment");
+    if (!sel) return;
+    var dd = document.createElement("div");
+    dd.className = "dd";
+    sel.parentNode.insertBefore(dd, sel);
+    dd.appendChild(sel);
+    sel.tabIndex = -1;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dd-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = sel.options[0].text;
+
+    var list = document.createElement("div");
+    list.className = "dd-list";
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+
+    var opts = [];
+    var active = -1;
+
+    function addOption(o) {
+        var d = document.createElement("div");
+        d.className = "dd-opt";
+        d.setAttribute("role", "option");
+        d.textContent = o.text;
+        d.dataset.value = o.value;
+        d.addEventListener("click", function () { choose(d); });
+        list.appendChild(d);
+        opts.push(d);
+    }
+    Array.prototype.forEach.call(sel.children, function (ch) {
+        if (ch.tagName === "OPTGROUP") {
+            var g = document.createElement("div");
+            g.className = "dd-group";
+            g.textContent = ch.label;
+            list.appendChild(g);
+            Array.prototype.forEach.call(ch.children, addOption);
+        }
+    });
+
+    dd.appendChild(btn);
+    dd.appendChild(list);
+
+    function setActive(i) {
+        opts.forEach(function (o) { o.classList.remove("active"); });
+        active = i;
+        if (i >= 0) {
+            opts[i].classList.add("active");
+            opts[i].scrollIntoView({ block: "nearest" });
+        }
+    }
+    function open() {
+        list.hidden = false;
+        dd.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        var cur = opts.findIndex(function (o) { return o.getAttribute("aria-selected") === "true"; });
+        setActive(cur >= 0 ? cur : 0);
+    }
+    function close() {
+        list.hidden = true;
+        dd.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+    }
+    function choose(d) {
+        sel.value = d.dataset.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        opts.forEach(function (o) { o.removeAttribute("aria-selected"); });
+        d.setAttribute("aria-selected", "true");
+        btn.textContent = d.textContent;
+        close();
+        btn.focus();
+    }
+
+    btn.addEventListener("click", function () { list.hidden ? open() : close(); });
+    btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (list.hidden) { open(); return; }
+            setActive(Math.max(0, Math.min(opts.length - 1, active + (e.key === "ArrowDown" ? 1 : -1))));
+        } else if (e.key === "Enter" && !list.hidden && active >= 0) {
+            e.preventDefault();
+            choose(opts[active]);
+        } else if (e.key === "Escape") {
+            close();
+        }
+    });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) close(); });
+})();
+
+async function sendForm() {
+    var form = document.getElementById("applyForm");
+    var btn = document.getElementById("sendBtn");
+
+    // Checks every "required" field, including the two required checkboxes
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+        var response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: new FormData(form)
+        });
+        var result = await response.json();
+
+        if (response.ok && result.success) {
+            showThankYou();
+        } else {
+            throw new Error(result.message || "Submission failed");
+        }
+    } catch (error) {
+        alert("Sorry, something went wrong and your details were not sent. Please try again or message us on WhatsApp: +995500190500");
+        btn.disabled = false;
+        btn.textContent = "Send";
+    }
+}
+
+function showThankYou() {
+    document.body.style.justifyContent = "center";
+    document.body.innerHTML = `
+        <div style="max-width: 520px; width: 100%; padding: 36px 30px; border-radius: 12px; text-align: center; color: #fff;
+                    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+                    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);">
+            <h4 style="font-size: 22px; margin: 0 0 12px;">Thank you for reaching out to us!</h4>
+            <p style="font-size: 17px; margin: 0 0 15px;">We have received your application details and one of our agents will reach out to you shortly to discuss the next steps.</p>
+            <p style="font-size: 17px; margin: 0 0 15px;">In the meantime, feel free to message us directly if you have any urgent questions:</p>
+            <p style="font-size: 15px; margin: 4px 0;">🕒 Working Hours: 09:00 – 22:00 (Local Time)</p>
+            <p style="font-size: 15px; margin: 4px 0;">📲 Whatsapp: +995500190500 / @zazzestate</p>
+            <p style="font-size: 15px; margin: 4px 0;">📍 Location: Vakhtang Ninua Str. N3</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
