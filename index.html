@@ -112,17 +112,23 @@
             </select>
         </div>
 
-        <div class="row" style="align-items: center; margin-top: 15px;">
-            <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
-                <label for="arrival" style="color: white; white-space: nowrap; font-size: 14px;">Date Of Arrival:</label>
-                <input type="date" id="arrival" name="arrival_date" style="flex: 1;" />
-            </div>
-
-            <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
-                <label for="departure" style="color: white; white-space: nowrap; font-size: 14px;">Date Of Departure:</label>
-                <input type="date" id="departure" name="departure_date" style="flex: 1;" />
-            </div>
-        </div>
+   <div class="date-row">
+    <div class="date-field">
+        <label for="arrival" style="color: white;">Date of Arrival:</label>
+        <input type="date" id="arrival" name="arrival_date" />
+    </div>
+<br>
+    <div class="date-field">
+        <label for="duration" style="color: white;">Duration of Stay:</label>
+        <select id="duration" name="duration_of_stay">
+            <option value="" disabled selected>Select</option>
+            <option value="1 Year Lease">1 Year Lease</option>
+            <option value="2 Years of Lease">2 Years Of Lease</option>
+            <option value="2+ Years of Lease">3 Years Of Lease</option>
+             <option value="2+ Years of Lease">Over 3 Years Of Lease</option>
+        </select>
+    </div>
+</div>
 
         <div style="margin-top: 15px;">
             <h6 style="font-size: 14px; color: white; margin-bottom: 8px;">Tell Us About Yourself:</h6>
