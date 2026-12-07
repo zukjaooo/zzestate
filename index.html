@@ -555,8 +555,6 @@
          alt="logo" />
   </header>
 
-  <h1 class="banner">Leave Your Details Here:</h1>
-
   <form id="applyForm">
 
     <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
@@ -566,20 +564,20 @@
     <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
 
     <section class="panel">
-    <h3 class="panel-title">About you</h3>
 
     <div class="row">
-      <input class="glass-input" type="text" name="name" placeholder="Name Lastname" autocomplete="name" required />
+      <input class="glass-input" type="text" name="name" placeholder="Name" autocomplete="given-name" required />
+      <input class="glass-input" type="text" name="lastname" placeholder="Lastname" autocomplete="family-name" required />
+    </div>
+
+    <div class="row">
       <input class="glass-input" type="number" name="Age" placeholder="Your Age" required />
+      <input class="glass-input" type="text" name="country" placeholder="Country Of Origin" autocomplete="country-name" required />
     </div>
 
     <div class="row">
       <input class="glass-input" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
       <input class="glass-input" type="email" name="email" placeholder="E-mail" autocomplete="email" required />
-    </div>
-
-    <div class="row">
-      <input class="glass-input" type="text" name="country" placeholder="Country Of Origin" autocomplete="country-name" required />
     </div>
 
     <fieldset class="choice-field">
@@ -625,7 +623,6 @@
     </section>
 
     <section class="panel">
-    <h3 class="panel-title">Your stay</h3>
 
     <div class="date-field">
       <label for="arrival">Date of Arrival</label>
@@ -686,12 +683,15 @@
     </section>
 
     <section class="panel">
-    <h3 class="panel-title">Almost done</h3>
 
     <div class="about-field">
-      <label for="about">Tell Us About Yourself</label>
+      <label for="about">Tell Us About Yourself:</label>
       <textarea id="about" name="about" rows="5" placeholder="Hobbies, interests, etc." required></textarea>
     </div>
+
+    </section>
+
+    <section class="panel">
 
     <div class="consent-list">
       <label class="consent">
