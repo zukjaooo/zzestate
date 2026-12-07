@@ -69,16 +69,15 @@
 
     <form id="applyForm" style="width: 100%; max-width: 540px;">
 
-        <!-- Web3Forms settings -->
         <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
         <input type="hidden" name="subject" value="New application - Apartments on Gotsiridze M">
         <input type="hidden" name="from_name" value="Gotsiridze M Estate Website">
-        <!-- Spam trap: must stay empty and hidden -->
+
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
         
         <div class="row">
             <input type="text" name="name" placeholder="Name Lastname" style="width: 50%;" required />
-            <input type="text" name="passport" placeholder="Passport N" style="width: 50%;" />
+            <input type="number" name="Age" placeholder="Your Age" style="width: 50%;" />
         </div>
 
         <div class="row">
@@ -155,12 +154,12 @@ async function sendForm() {
     var form = document.getElementById("applyForm");
     var btn = document.getElementById("sendBtn");
 
-    // Check required fields (name, phone, e-mail)
+
     if (!form.reportValidity()) {
         return;
     }
 
-    // Check the two required checkboxes
+
     if (!form.elements["authorize_release"].checked || !form.elements["confirm_accuracy"].checked) {
         alert("Please accept the two required agreements (marked with *).");
         return;
