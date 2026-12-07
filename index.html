@@ -51,7 +51,7 @@
 <body>
 
   <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 15px;">
-    <h2 style="margin: 0; color: rgb(255, 255, 255); font-size: 20px;">
+    <h2 style="margin: 0; color: rgb(255, 255, 255); font-size: 23px;">
         APARTMENTS ON <span style="display: block; color: white;">GOTSIRIDZE <img src="https://cdn.freebiesupply.com/logos/large/2x/metro-moscow-logo-svg-vector.svg" alt="M" style="height: 1.4em; width: auto; vertical-align: -0.1em;" /></span>
     </h2> 
     <img src="https://static.vecteezy.com/system/resources/thumbnails/072/705/413/small/modern-isometric-3d-apartment-building-render-with-green-land-and-trees-png.png" 
@@ -78,7 +78,7 @@
         
         <div class="row">
             <input type="text" name="name" placeholder="Name Lastname" style="width: 50%;" required />
-            <input type="number" name="Age" placeholder="Your Age" style="width: 50%;" />
+            <input type="number" name="Age" placeholder="Your Age" style="width: 50%;" required />
         </div>
 
         <div class="row">
@@ -87,14 +87,14 @@
         </div>
 
         <div class="row">
-            <input placeholder="Country Of Origin" type="text" name="country" style="width: 100%;" />
+            <input placeholder="Country Of Origin" type="text" name="country" style="width: 100%;" required />
         </div>
 
         <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin: 15px 0;">
             <h4 style="margin: 0; color: white;">Choose Gender:</h4>
             <label style="cursor: pointer; color: white;">
                 Female 
-                <input name="gender" type="radio" value="Female"/>
+                <input name="gender" type="radio" value="Female" required />
             </label>
             <label style="cursor: pointer; color: white;">
                 Male 
@@ -103,7 +103,7 @@
         </div>
 
         <div class="row">
-            <select name="contact_method" style="width: 100%; height: 38px;">
+            <select name="contact_method" style="width: 100%; height: 38px;" required>
                 <option value="" disabled selected>How Would You Like To Be Contacted</option>
                 <option value="WhatsApp">WhatsApp</option>
                 <option value="Telegram">Telegram</option>
@@ -116,34 +116,34 @@
    <div class="date-row">
     <div class="date-field">
         <label for="arrival" style="color: white;">Date of Arrival:</label>
-        <input type="date" id="arrival" name="arrival_date" />
+        <input type="date" id="arrival" name="arrival_date" required />
     </div>
 <br>
     <div class="date-field">
         <label for="duration" style="color: white;">Duration of Stay:</label>
-        <select id="duration" name="duration_of_stay">
+        <select id="duration" name="duration_of_stay" required>
             <option value="" disabled selected>Select</option>
             <option value="1 Year Lease">1 Year Lease</option>
             <option value="2 Years of Lease">2 Years Of Lease</option>
-            <option value="2+ Years of Lease">3 Years Of Lease</option>
-             <option value="2+ Years of Lease">Over 3 Years Of Lease</option>
+            <option value="3 Years of Lease">3 Years Of Lease</option>
+            <option value="Over 3 Years of Lease">Over 3 Years Of Lease</option>
         </select>
     </div>
 </div>
 
         <div style="margin-top: 15px;">
             <h6 style="font-size: 14px; color: white; margin-bottom: 8px;">Tell Us About Yourself:</h6>
-            <textarea placeholder="Hobby Interest etc." name="about" style="width: 100%;" rows="5"></textarea>
+            <textarea placeholder="Hobby Interest etc." name="about" style="width: 100%;" rows="5" required></textarea>
         </div>
         
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px; align-items: center;">
             <label style="color: white; cursor: pointer;">
                 I authorize the release of my information to the apartment owner(s).<span style="color: red;">*</span>
-                <input type="checkbox" name="authorize_release" value="Yes" />
+                <input type="checkbox" name="authorize_release" value="Yes" required />
             </label>
             <label style="color: white; cursor: pointer;">
                 I'm accountable for accuracy and veracity of all disclosed information <span style="color: red;">*</span>
-                <input type="checkbox" name="confirm_accuracy" value="Yes" />
+                <input type="checkbox" name="confirm_accuracy" value="Yes" required />
             </label>
             <label style="color: white; cursor: pointer;">
                 I agree to be contacted regarding future opportunities and proposals.
@@ -161,14 +161,8 @@ async function sendForm() {
     var form = document.getElementById("applyForm");
     var btn = document.getElementById("sendBtn");
 
-
+    // Checks every "required" field, including the two required checkboxes
     if (!form.reportValidity()) {
-        return;
-    }
-
-
-    if (!form.elements["authorize_release"].checked || !form.elements["confirm_accuracy"].checked) {
-        alert("Please accept the two required agreements (marked with *).");
         return;
     }
 
