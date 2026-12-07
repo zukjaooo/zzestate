@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="en">
 <head> 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gotsiridze M Estate</title>
     <style>
         * {
@@ -66,36 +67,43 @@
         border-radius: 15px; 
         margin-bottom: 25px;">Leave Your Details Here:</h1>
 
-    <form style="width: 100%; max-width: 540px;">
+    <form id="applyForm" style="width: 100%; max-width: 540px;">
+
+        <!-- Web3Forms settings -->
+        <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
+        <input type="hidden" name="subject" value="New application - Apartments on Gotsiridze M">
+        <input type="hidden" name="from_name" value="Gotsiridze M Estate Website">
+        <!-- Spam trap: must stay empty and hidden -->
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
         
         <div class="row">
-            <input type="text" name="name" placeholder="Name Lastname" style="width: 50%;" />
-            <input type="text" name="id" placeholder="Passport N" style="width: 50%;" />
+            <input type="text" name="name" placeholder="Name Lastname" style="width: 50%;" required />
+            <input type="text" name="passport" placeholder="Passport N" style="width: 50%;" />
         </div>
 
         <div class="row">
-            <input placeholder="Phone Number" type="tel" style="width: 50%;" />
-            <input placeholder="E-mail" type="email" style="width: 50%;" />
+            <input placeholder="Phone Number" type="tel" name="phone" style="width: 50%;" required />
+            <input placeholder="E-mail" type="email" name="email" style="width: 50%;" required />
         </div>
 
         <div class="row">
-            <input placeholder="Country Of Origin" type="text" style="width: 100%;" />
+            <input placeholder="Country Of Origin" type="text" name="country" style="width: 100%;" />
         </div>
 
         <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin: 15px 0;">
             <h4 style="margin: 0; color: white;">Choose Gender:</h4>
             <label style="cursor: pointer; color: white;">
                 Female 
-                <input name="gender" type="radio" value="female"/>
+                <input name="gender" type="radio" value="Female"/>
             </label>
             <label style="cursor: pointer; color: white;">
                 Male 
-                <input name="gender" type="radio" value="male" />
+                <input name="gender" type="radio" value="Male" />
             </label>
         </div>
 
         <div class="row">
-            <select name="citizenship" style="width: 100%; height: 38px;">
+            <select name="contact_method" style="width: 100%; height: 38px;">
                 <option value="" disabled selected>How Would You Like To Be Contacted</option>
                 <option value="WhatsApp">WhatsApp</option>
                 <option value="Telegram">Telegram</option>
@@ -108,42 +116,80 @@
         <div class="row" style="align-items: center; margin-top: 15px;">
             <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
                 <label for="arrival" style="color: white; white-space: nowrap; font-size: 14px;">Date Of Arrival:</label>
-                <input type="date" id="arrival" name="arrival" style="flex: 1;" />
+                <input type="date" id="arrival" name="arrival_date" style="flex: 1;" />
             </div>
 
             <div style="flex: 1; display: flex; align-items: center; gap: 8px;">
                 <label for="departure" style="color: white; white-space: nowrap; font-size: 14px;">Date Of Departure:</label>
-                <input type="date" id="departure" name="departure" style="flex: 1;" />
+                <input type="date" id="departure" name="departure_date" style="flex: 1;" />
             </div>
         </div>
 
         <div style="margin-top: 15px;">
             <h6 style="font-size: 14px; color: white; margin-bottom: 8px;">Tell Us About Yourself:</h6>
-            <textarea placeholder="Hobby Interest etc." style="width: 100%;" rows="5"></textarea>
+            <textarea placeholder="Hobby Interest etc." name="about" style="width: 100%;" rows="5"></textarea>
         </div>
         
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px; align-items: center;">
             <label style="color: white; cursor: pointer;">
                 I authorize the release of my information to the apartment owner(s).<span style="color: red;">*</span>
-                <input type="checkbox" name="checkbox1" />
+                <input type="checkbox" name="authorize_release" value="Yes" />
             </label>
             <label style="color: white; cursor: pointer;">
                 I'm accountable for accuracy and veracity of all disclosed information <span style="color: red;">*</span>
-                <input type="checkbox" name="checkbox2" />
+                <input type="checkbox" name="confirm_accuracy" value="Yes" />
             </label>
             <label style="color: white; cursor: pointer;">
                 I agree to be contacted regarding future opportunities and proposals.
-                <input type="checkbox" name="checkbox3" />
+                <input type="checkbox" name="agree_future_contact" value="Yes" />
             </label>
         </div>
         
         <div id="content" style="margin-top: 25px;">
-            <button type="button" onclick="sendForm()" style="background-color: green; color: white; font-size: 17px; padding: 15px 75px; cursor: pointer; border: none; border-radius: 8px;">Send</button>
+            <button id="sendBtn" type="button" onclick="sendForm()" style="background-color: green; color: white; font-size: 17px; padding: 15px 75px; cursor: pointer; border: none; border-radius: 8px;">Send</button>
         </div>
     </form>
 
 <script>
-function sendForm() {
+async function sendForm() {
+    var form = document.getElementById("applyForm");
+    var btn = document.getElementById("sendBtn");
+
+    // Check required fields (name, phone, e-mail)
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    // Check the two required checkboxes
+    if (!form.elements["authorize_release"].checked || !form.elements["confirm_accuracy"].checked) {
+        alert("Please accept the two required agreements (marked with *).");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+        var response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: new FormData(form)
+        });
+        var result = await response.json();
+
+        if (response.ok && result.success) {
+            showThankYou();
+        } else {
+            throw new Error(result.message || "Submission failed");
+        }
+    } catch (error) {
+        alert("Sorry, something went wrong and your details were not sent. Please try again or message us on WhatsApp: +995500190500");
+        btn.disabled = false;
+        btn.textContent = "Send";
+    }
+}
+
+function showThankYou() {
     document.body.style.margin = "0";
     document.body.style.padding = "0";
     document.body.innerHTML = `
@@ -160,8 +206,8 @@ function sendForm() {
             <div style="background-color: rgba(224, 224, 224, 0.9); padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
                 <h4 style="color: green; font-size: 22px; margin-top: 0; margin-bottom: 10px;">Thank you for reaching out to us!</h4>
                 <p style="font-size: 17px; color: green; margin-bottom: 15px;">We have received your application details and one of our agents will reach out to you shortly to discuss the next steps.</p>
-               <p style="font-size: 17px; color: green; margin-bottom: 15px;">In the meantime, feel free to message us directly if you have any urgent questions:</p>
-                 <p style="font-size: 15px; color: green; margin: 4px 0;">🕒 Working Hours: 09:00 – 22:00 (Local Time)</p>
+                <p style="font-size: 17px; color: green; margin-bottom: 15px;">In the meantime, feel free to message us directly if you have any urgent questions:</p>
+                <p style="font-size: 15px; color: green; margin: 4px 0;">🕒 Working Hours: 09:00 – 22:00 (Local Time)</p>
                 <p style="font-size: 15px; color: green; margin: 4px 0;">📲 Whatsapp: +995500190500 / @zazzestate</p>
                 <p style="font-size: 15px; color: green; margin: 4px 0;">📍 Location: Vakhtang Ninua Str. N3</p>
             </div>
