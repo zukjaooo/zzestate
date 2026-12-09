@@ -3,868 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GEstate</title>
+<title>Find your apartment in Tbilisi – ZZEstate</title>
+<meta name="description" content="Tell us your budget, area and must-haves. We search Tbilisi and send you matching apartments for rent.">
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/873/873133.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/873/873133.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
+:root{--fx:50%;--fy:35%;--ink:#10222b;--teal:#0f4c5c;--teal2:#0a3844;--pom:#0f4c5c;--stone:#eceeeb;--line:#d5dad6;--mute:#5d6f76;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Instrument Sans',sans-serif;background:var(--teal2);color:var(--ink);line-height:1.5}
+[hidden]{display:none!important}
+.hero{position:relative;color:#fff;padding:32px 20px 98px}
+.wrap{max-width:660px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin-bottom:34px}
+h1{font:700 clamp(26px,6vw,38px)/1.08 'Fraunces',serif;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:15px;max-width:34ch;margin:0 0 18px;color:#d3e3e6}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:500}
+.facts b{color:#a9dce5}
+main{max-width:600px;margin:-70px auto 50px;padding:0 16px;position:relative}
+.panel{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(16,34,43,.14);overflow:hidden}
+.prog{padding:16px 22px 0}
+.prog p{margin:0 0 8px;font-size:12.5px;color:var(--mute);font-weight:500}
+.bar{height:5px;border-radius:9px;background:#e4e8e5;overflow:hidden}
+.bar i{display:block;height:100%;width:25%;background:var(--pom);border-radius:9px;transition:width .3s}
+.step{padding:18px 22px 4px;display:grid;gap:16px}
+.step h2{font:700 21px/1.2 'Fraunces',serif;margin:0;color:var(--teal)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.fld>label{font-weight:600;font-size:13px;margin-bottom:7px;padding:0;display:block}
+legend small,.fld small{font-weight:400;color:var(--mute)}
+.hint{margin:-4px 0 8px;font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.in{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#f9faf9;color:var(--ink);transition:.15s}
+.in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,76,92,.16);background:#fff}
+textarea.in{min-height:76px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;padding:7px 12px;border:1.5px solid var(--line);border-radius:9px;background:#f9faf9;font-size:13px;transition:.15s}
+.opt:hover span{border-color:var(--teal)}
+.opt input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(15,76,92,.3)}
+.chk{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:12.5px}
+.chk input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--pom)}
+.req{color:var(--pom)}
+.nav{display:flex;gap:10px;padding:14px 22px 18px}
+.btn{font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border:0;border-radius:10px;cursor:pointer;transition:.15s}
+.btn.next{flex:1;background:var(--pom);color:#fff}
+.btn.next:hover{background:#0a3844}
+.btn.back{background:#e6ebe8;color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.safe{padding:0 22px 16px;margin:-6px 0 0;font-size:11.5px;color:var(--mute)}
+#thanks{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(16,34,43,.14);padding:24px 22px;font-size:14px}
+#thanks h2{font:700 23px/1.2 'Fraunces',serif;color:var(--teal);margin:0 0 10px}
+#thanks ol{padding-left:20px;margin:14px 0 22px}
+#thanks li{margin:6px 0}
+.wa{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;margin-bottom:14px;font-size:14px}
+#thanks p{margin:6px 0;color:var(--mute)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 34px}
+@media(max-width:520px){.two{grid-template-columns:1fr}.step,.prog,.nav,.safe{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-  /* One set of design values for the whole page */
-  :root {
-    --radius: 12px;
-    --control-h: 46px;
-    --gap: 16px;
+.brand{margin-bottom:26px}
+@media(max-width:520px){.hero{padding:22px 16px 88px}.brand{margin-bottom:18px}h1{font-size:27px}.lead{font-size:14px;margin-bottom:14px}.facts span{font-size:12px}.in{font-size:16px}}
 
-    --glass: rgba(255, 255, 255, 0.14);
-    --glass-hover: rgba(255, 255, 255, 0.22);
-    --glass-border: rgba(255, 255, 255, 0.3);
-    --glass-border-hover: rgba(255, 255, 255, 0.5);
-    --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    --blur: blur(12px) saturate(140%);
+body::before{content:"";position:fixed;inset:-24px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(rgba(10,56,68,.4),rgba(10,56,68,.5)),url(hero.jpg),url("https://southcoastimprovement.com/wp-content/uploads/2025/03/8254661.jpg"),url("https://tbilisifreewalkingtours.com/wp-content/uploads/2015/09/cover-5.jpg"),url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg?width=1920");
+ background-size:auto,cover,cover,cover,cover;background-position:center,var(--fx) var(--fy),var(--fx) var(--fy),var(--fx) var(--fy),center 55%;
+ filter:blur(5px) brightness(.75)}
+footer,footer a{color:#e3edf0}
 
-    --display: 'Fraunces', Georgia, serif;
-    --accent: #f0b35a;
-    --selected-bg: rgba(240, 179, 90, 0.32);
-    --selected-border: rgba(248, 205, 140, 0.95);
-    --selected-shadow: 0 4px 20px rgba(240, 179, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    --focus-shadow: 0 0 0 3px rgba(240, 179, 90, 0.35), 0 4px 20px rgba(240, 179, 90, 0.25);
-  }
+.brand{justify-content:center;margin-bottom:16px}
+.frame{max-width:540px;margin:0 auto;padding:0 4px;text-align:center}
+.frame h1{margin:0 0 10px}
+.frame .lead{margin:0 auto 16px}
+.frame .facts{justify-content:center}
+@media(max-width:520px){.brand{margin-bottom:12px}}
 
-  body {
-    margin: 0;
-    padding: 25px;
-    font-family: 'Manrope', system-ui, sans-serif;
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    top: -15px;
-    left: -15px;
-    width: calc(100% + 30px);
-    height: calc(100% + 30px);
-    background-image: url("https://planner5d.com/blog/content/images/2026/08/how-to-style-a-modern-apartment-cover.webp");
-    background-size: cover;
-    background-position: center;
-    filter: blur(5px) grayscale(60%) brightness(40%);
-    z-index: -1;
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(900px 480px at 50% -8%, rgba(240, 179, 90, 0.30), transparent 65%),
-      linear-gradient(180deg, rgba(12, 9, 6, 0.10), rgba(12, 9, 6, 0.60));
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /* ---------- Base look: EVERY control, card and button shares this ---------- */
-  .glass-input,
-  .date-field input[type="date"],
-  .apartment-field select,
-  .about-field textarea,
-  .chip span,
-  .duration-card,
-  .consent,
-  .send-btn,
-  .banner,
-  .site-header {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    color: #fff;
-    color-scheme: dark;
-    min-height: var(--control-h);
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: var(--glass-shadow);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    transition: all .2s ease;
-  }
-
-  /* Hover (interactive things only) */
-  .glass-input:hover,
-  .date-field input[type="date"]:hover,
-  .apartment-field select:hover,
-  .about-field textarea:hover,
-  .chip:hover span,
-  .duration-card:hover,
-  .consent:hover {
-    background-color: var(--glass-hover);
-    border-color: var(--glass-border-hover);
-  }
-
-  /* Typing focus */
-  .glass-input:focus,
-  .date-field input[type="date"]:focus,
-  .apartment-field select:focus,
-  .about-field textarea:focus {
-    outline: none;
-    border-color: var(--selected-border);
-    box-shadow: var(--focus-shadow);
-  }
-
-  /* Selected state (chips, lease cards, consent cards) */
-  .chip input:checked + span,
-  .duration-card:has(input:checked),
-  .consent:has(input:checked) {
-    background: var(--selected-bg);
-    border-color: var(--selected-border);
-    box-shadow: var(--selected-shadow);
-  }
-
-  /* Keyboard focus ring */
-  .chip input:focus-visible + span,
-  .duration-card:has(input:focus-visible),
-  .consent:has(input:focus-visible),
-  .send-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-
-  /* ---------- Layout: one spacing rhythm ---------- */
-  form {
-    width: 100%;
-    max-width: 540px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap);
-  }
-  .row { display: flex; gap: 10px; width: 100%; }
-  @media (max-width: 460px) { .row { flex-direction: column; } }
-
-  /* Single-line text fields */
-  .glass-input {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    height: var(--control-h);
-    padding: 0 14px;
-    text-align: center;
-  }
-  .glass-input::placeholder,
-  .about-field textarea::placeholder { color: rgba(255, 255, 255, 0.6); }
-  .glass-input:-webkit-autofill {
-    -webkit-text-fill-color: #fff;
-    caret-color: #fff;
-    transition: background-color 9999s ease-in-out 0s;
-  }
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type="number"] { -moz-appearance: textfield; }
-
-  /* ---------- Labels and legends ---------- */
-  .date-field label,
-  .about-field label,
-  .choice-field legend,
-  .duration-field legend {
-    color: #fff;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  }
-  .date-field, .about-field { display: flex; flex-direction: column; gap: 8px; }
-  .choice-field, .duration-field { border: 0; padding: 0; margin: 0; min-width: 0; width: 100%; }
-  .choice-field legend, .duration-field legend { margin: 0 auto 8px; }
-
-  /* ---------- Chips (gender, contact method) ---------- */
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { position: relative; cursor: pointer; flex: 1 1 calc(33.333% - 10px); }
-  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .chip span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 0 16px;
-  }
-
-  /* ---------- Date + apartment ---------- */
-  .date-field input[type="date"] {
-    display: block;
-    width: 100%;
-    height: var(--control-h);
-    padding: 0 14px;
-    text-align: center;
-    cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .date-field input[type="date"]::-webkit-calendar-picker-indicator {
-    cursor: pointer; opacity: 0.85; padding: 4px; border-radius: 6px;
-  }
-  .date-field input[type="date"]::-webkit-calendar-picker-indicator:hover {
-    opacity: 1; background: rgba(255, 255, 255, 0.2);
-  }
-  .apartment-field select {
-    width: 100%;
-    height: var(--control-h);
-    padding: 0 44px;
-    text-align: center;
-    text-align-last: center;
-    cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-  }
-  .apartment-field select option { background: #1b2638; color: #fff; }
-  .apartment-field select optgroup { background: #1b2638; color: #8fc8ff; font-style: normal; font-weight: 700; }
-  .apartment-field select option:disabled { color: #8a97a8; }
-
-  /* ---------- Lease duration cards ---------- */
-  .duration-field { display: grid; gap: 10px; }
-  .duration-field legend { grid-column: 1 / -1; }
-  .duration-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    text-align: left;
-    cursor: pointer;
-  }
-  .duration-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .duration-card .price { margin-left: auto; font-weight: 700; }
-
-  /* ---------- About textarea ---------- */
-  .about-field textarea {
-    width: 100%;
-    height: auto;
-    min-height: 120px;
-    padding: 14px;
-    line-height: 1.5;
-    text-align: left;
-    resize: vertical;
-  }
-
-  /* ---------- Consent cards ---------- */
-  .consent-list { display: flex; flex-direction: column; gap: 10px; }
-  .consent {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 12px 16px;
-    line-height: 1.45;
-    text-align: left;
-    cursor: pointer;
-  }
-  .consent input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .consent .box {
-    flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px;
-    border-radius: 7px;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    background: rgba(255, 255, 255, 0.1);
-    display: grid; place-items: center;
-    transition: all .2s ease;
-  }
-  .consent .box::after {
-    content: "";
-    width: 6px; height: 11px;
-    border: solid #0b1a2b; border-width: 0 2.5px 2.5px 0;
-    transform: rotate(45deg) scale(0);
-    margin-top: -2px;
-    transition: transform .15s ease;
-  }
-  .consent input:checked ~ .box { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px rgba(240, 179, 90, 0.55); }
-  .consent input:checked ~ .box::after { transform: rotate(45deg) scale(1); }
-  .consent .req { color: #ff6b6b; font-weight: 700; }
-
-  /* ---------- Send button: same glass, in the selected blue ---------- */
-  .send-btn {
-    width: 100%;
-    font-weight: 600;
-    cursor: pointer;
-    background: var(--selected-bg);
-    border-color: var(--selected-border);
-    box-shadow: var(--selected-shadow);
-  }
-  .send-btn:hover { filter: brightness(1.15); }
-  .send-btn:active { transform: translateY(1px); }
-  .send-btn:disabled { opacity: 0.65; cursor: wait; filter: none; }
-
-  /* ---------- Banner ---------- */
-  .banner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 40px;
-    margin: 0 0 25px;
-    font-size: 17px;
-    font-weight: 600;
-  }
-
-  /* ---------- Header ---------- */
-  .site-header {
-    width: 100%;
-    max-width: 540px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 20px;
-    margin-bottom: 16px;
-  }
-  .site-title {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    text-align: left;
-    text-transform: uppercase;
-  }
-  .site-title-top {
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.8);
-  }
-  .site-title-main {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-  }
-  .site-title-main img { height: 1em; width: auto; }
-  .site-logo {
-    flex: 0 0 auto;
-    width: 120px;
-    height: auto;
-    border-radius: 10px;
-  }
-  @media (max-width: 460px) {
-    .site-header { padding: 12px 16px; }
-    .site-title-main { font-size: 24px; }
-    .site-logo { width: 90px; }
-  }
-
-  /* ---------- Design pass: hero, panels, warm accent ---------- */
-  form { gap: 20px; }
-
-  /* Header floats on the photo instead of sitting in a card */
-  .site-header {
-    background: none;
-    border: 0;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    min-height: 0;
-    padding: 0 4px;
-    margin-bottom: 18px;
-  }
-  .site-title { text-transform: none; gap: 2px; }
-  .site-title-top {
-    font-family: var(--display);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 22px;
-    letter-spacing: 0;
-    color: #f6d9a8;
-  }
-  .site-title-main {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 46px;
-    letter-spacing: -0.01em;
-    text-transform: none;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-  }
-  .site-title-main img { height: 0.8em; }
-  .site-logo {
-    width: 150px;
-    border-radius: 0;
-    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5));
-  }
-  @media (max-width: 460px) {
-    .site-title-main { font-size: 34px; }
-    .site-title-top { font-size: 18px; }
-    .site-logo { width: 104px; }
-  }
-
-  /* Banner becomes a small amber pill */
-  .banner {
-    min-height: 0;
-    padding: 8px 22px;
-    margin: 0 0 22px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffe2b0;
-    background: rgba(240, 179, 90, 0.14);
-    border-color: rgba(240, 179, 90, 0.55);
-    box-shadow: none;
-  }
-
-  /* Panels give the form structure and depth */
-  .panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap);
-    padding: 24px 22px;
-    border-radius: 22px;
-    background: rgba(16, 12, 9, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    backdrop-filter: blur(18px) saturate(130%);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-  .panel-title {
-    margin: 0 0 4px;
-    text-align: left;
-    font-family: var(--display);
-    font-size: 26px;
-    font-weight: 600;
-    color: #fff;
-  }
-  .panel-title::after {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 3px;
-    margin-top: 10px;
-    border-radius: 3px;
-    background: var(--accent);
-  }
-
-  .apartment-field select optgroup { color: #f3c57d; }
-  .duration-card .price {
-    font-family: var(--display);
-    font-size: 18px;
-    font-weight: 600;
-    color: #ffd9a0;
-  }
-
-  /* Send: the one solid, glowing element */
-  .send-btn {
-    min-height: 54px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #2a1805;
-    background: linear-gradient(135deg, #f8cc84, #e09530);
-    border-color: rgba(255, 232, 190, 0.8);
-    box-shadow: 0 12px 30px rgba(224, 149, 48, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    text-shadow: none;
-  }
-  .send-btn:hover { filter: brightness(1.06); box-shadow: 0 16px 38px rgba(224, 149, 48, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
-
-  /* ---------- Custom apartment dropdown (matches the glass design) ---------- */
-  .dd { position: relative; }
-  .dd select {
-    position: absolute; left: 0; bottom: 0;
-    width: 100%; height: var(--control-h);
-    opacity: 0; pointer-events: none;
-  }
-  .dd-btn {
-    position: relative;
-    width: 100%;
-    height: var(--control-h);
-    padding: 0 44px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    color: #fff;
-    text-align: center;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: var(--glass-shadow);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    cursor: pointer;
-    transition: all .2s ease;
-  }
-  .dd-btn:hover { background: var(--glass-hover); border-color: var(--glass-border-hover); }
-  .dd-btn:focus-visible,
-  .dd.open .dd-btn { outline: none; border-color: var(--selected-border); box-shadow: var(--focus-shadow); }
-  .dd-btn::after {
-    content: "";
-    position: absolute; right: 18px; top: 50%;
-    width: 8px; height: 8px;
-    border: solid #fff; border-width: 0 2px 2px 0;
-    transform: translateY(-70%) rotate(45deg);
-    transition: transform .2s ease;
-  }
-  .dd.open .dd-btn::after { transform: translateY(-30%) rotate(-135deg); }
-
-  .dd-list {
-    position: absolute; left: 0; right: 0; top: calc(100% + 8px);
-    z-index: 20;
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 8px;
-    text-align: left;
-    border-radius: 16px;
-    background: rgba(22, 16, 11, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-  .dd-list[hidden] { display: none; }
-  .dd-group {
-    padding: 10px 12px 4px;
-    font-family: var(--display);
-    font-size: 15px;
-    font-weight: 600;
-    color: #f3c57d;
-  }
-  .dd-opt {
-    padding: 11px 12px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 500;
-    color: #fff;
-    cursor: pointer;
-    transition: background .15s ease;
-  }
-  .dd-opt:hover, .dd-opt.active { background: rgba(255, 255, 255, 0.14); }
-  .dd-opt[aria-selected="true"] { background: var(--selected-bg); box-shadow: inset 0 0 0 1px var(--selected-border); }
-  /* keep the open list above the panels below it */
-  .panel:has(.dd.open) { position: relative; z-index: 5; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+.brand{flex-wrap:wrap;column-gap:10px;row-gap:2px}
+.brand .tag{font-size:12px;font-weight:400;color:rgba(255,255,255,.62);padding-left:10px;border-left:1px solid rgba(255,255,255,.3)}
+@media(max-width:520px){.brand .tag{border-left:0;padding-left:0;flex-basis:100%;text-align:center}}
 </style>
 </head>
 <body>
+<header class="hero"><div class="wrap">
+  <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
+  <div class="frame">
+    <h1>Find your home in Tbilisi.</h1>
+    <p class="lead">Tell us what you need. We search the city and send you apartments that match.</p>
+    <div class="facts"><span>Rentals from <b>$500</b> / month</span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
+  </div>
+</div></header>
 
-  <header class="site-header">
-    <h2 class="site-title">
-      <span class="site-title-top">Apartments on</span>
-      <span class="site-title-main">Gotsiridze <img src="https://cdn.freebiesupply.com/logos/large/2x/metro-moscow-logo-svg-vector.svg" alt="M" /></span>
-    </h2>
-    <img class="site-logo"
-         src="https://static.vecteezy.com/system/resources/thumbnails/072/705/413/small/modern-isometric-3d-apartment-building-render-with-green-land-and-trees-png.png"
-         alt="logo" />
-  </header>
+<main>
+<div class="panel" id="panel">
+<form id="applyForm" novalidate>
+  <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
+  <input type="hidden" name="subject" value="New rental request - ZZEstate">
+  <input type="hidden" name="from_name" value="ZZEstate Website">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="click_id"><input type="hidden" name="referrer"><input type="hidden" name="landing_page"><input type="hidden" name="submitted_at"><input type="hidden" name="client_timezone">
 
-  <form id="applyForm">
+  <div class="prog"><p id="progLabel">Step 1 of 4 · Your home</p><div class="bar"><i id="progBar"></i></div></div>
 
-    <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2">
-    <input type="hidden" name="subject" value="New application - Apartments on Gotsiridze M">
-    <input type="hidden" name="from_name" value="Gotsiridze M Estate Website">
+  <section class="step" data-title="Your home">
+    <h2>What are you looking for?</h2>
+    <fieldset><legend>Monthly budget (USD)</legend>
+      <div class="two"><select class="in" id="bmin" name="budget_min" required><option value="" disabled selected>From</option></select><select class="in" id="bmax" name="budget_max" required><option value="" disabled selected>To</option></select></div>
+    </fieldset>
+    <fieldset data-multi="bedrooms"><legend>Bedrooms <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Studio"><span>Studio</span></label><label class="opt"><input type="checkbox" class="mc" value="1"><span>1</span></label><label class="opt"><input type="checkbox" class="mc" value="2"><span>2</span></label><label class="opt"><input type="checkbox" class="mc" value="3"><span>3</span></label><label class="opt"><input type="checkbox" class="mc" value="4+"><span>4+</span></label></div><input type="hidden" name="bedrooms"></fieldset>
+    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Vake"><span>Vake</span></label><label class="opt"><input type="checkbox" class="mc" value="Saburtalo"><span>Saburtalo</span></label><label class="opt"><input type="checkbox" class="mc" value="Vera"><span>Vera</span></label><label class="opt"><input type="checkbox" class="mc" value="Sololaki / Old Tbilisi"><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input type="checkbox" class="mc" value="Mtatsminda"><span>Mtatsminda</span></label><label class="opt"><input type="checkbox" class="mc" value="Chugureti"><span>Chugureti</span></label><label class="opt"><input type="checkbox" class="mc" value="Avlabari"><span>Avlabari</span></label><label class="opt"><input type="checkbox" class="mc" value="Didube"><span>Didube</span></label><label class="opt"><input type="checkbox" class="mc" value="Isani"><span>Isani</span></label><label class="opt"><input type="checkbox" class="mc" value="Gldani"><span>Gldani</span></label><label class="opt"><input type="checkbox" class="mc" value="Nadzaladevi"><span>Nadzaladevi</span></label><label class="opt"><input type="checkbox" class="mc" value="Digomi"><span>Digomi</span></label><label class="opt"><input type="checkbox" class="mc" value="Varketili"><span>Varketili</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Open to suggestions"><span>Open to suggestions</span></label></div><input type="hidden" name="district"></fieldset>
+    <fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Up to 40 m²"><span>Up to 40 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="40–60 m²"><span>40–60 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="60–80 m²"><span>60–80 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="80–100 m²"><span>80–100 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="100+ m²"><span>100+ m²</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Any"><span>Any</span></label></div><input type="hidden" name="size"></fieldset>
+    <fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Low (1–4)"><span>Low (1–4)</span></label><label class="opt"><input type="checkbox" class="mc" value="Middle (5–9)"><span>Middle (5–9)</span></label><label class="opt"><input type="checkbox" class="mc" value="High (10+)"><span>High (10+)</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="No preference"><span>No preference</span></label></div><input type="hidden" name="floor"></fieldset>
+  </section>
 
-    <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
-
-    <section class="panel">
-
-    <div class="row">
-      <input class="glass-input" type="text" name="name" placeholder="Name" autocomplete="given-name" required />
-      <input class="glass-input" type="text" name="lastname" placeholder="Lastname" autocomplete="family-name" required />
+  <section class="step" data-title="Details" hidden>
+    <h2>Make it yours</h2>
+    <fieldset data-multi="must_haves" data-optional=1><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Furnished"><span>Furnished</span></label><label class="opt"><input type="checkbox" class="mc" value="Balcony"><span>Balcony</span></label><label class="opt"><input type="checkbox" class="mc" value="Parking"><span>Parking</span></label><label class="opt"><input type="checkbox" class="mc" value="Air conditioning"><span>Air conditioning</span></label><label class="opt"><input type="checkbox" class="mc" value="Elevator"><span>Elevator</span></label><label class="opt"><input type="checkbox" class="mc" value="Pet-friendly"><span>Pet-friendly</span></label><label class="opt"><input type="checkbox" class="mc" value="Near metro"><span>Near metro</span></label><label class="opt"><input type="checkbox" class="mc" value="Fast internet for work"><span>Fast internet for work</span></label></div><input type="hidden" name="must_haves"></fieldset>
+    <fieldset data-multi="duration_of_stay"><legend>Lease length <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="6 months"><span>6 months</span></label><label class="opt"><input type="checkbox" class="mc" value="12 months"><span>12 months</span></label><label class="opt"><input type="checkbox" class="mc" value="18 months"><span>18 months</span></label><label class="opt"><input type="checkbox" class="mc" value="24 months"><span>24 months</span></label><label class="opt"><input type="checkbox" class="mc" value="30+ months"><span>30+ months</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Not sure yet"><span>Not sure yet</span></label></div><input type="hidden" name="duration_of_stay"></fieldset>
+    <div class="two">
+      <div class="fld"><label for="arrival">Move-in date</label><input class="in" type="date" id="arrival" name="arrival_date" required></div>
+      <div class="fld"><label for="occupants">Who is moving in?</label><select class="in" id="occupants" name="occupants" required><option value="" disabled selected>Choose</option><option>Just me</option><option>2 people</option><option>3 people</option><option>4 or more</option></select></div>
     </div>
+    <fieldset><legend>Pets</legend><div class="opts"><label class="opt"><input type="radio" name="pets" value="No pets" required><span>No pets</span></label><label class="opt"><input type="radio" name="pets" value="Cat" required><span>Cat</span></label><label class="opt"><input type="radio" name="pets" value="Dog" required><span>Dog</span></label><label class="opt"><input type="radio" name="pets" value="Other pet" required><span>Other pet</span></label></div></fieldset>
+    <fieldset><legend>Smoking</legend><div class="opts"><label class="opt"><input type="radio" name="smoking" value="Non-smoker" required><span>Non-smoker</span></label><label class="opt"><input type="radio" name="smoking" value="Smoker" required><span>Smoker</span></label></div></fieldset>
+  </section>
 
-    <div class="row">
-      <input class="glass-input" type="number" name="Age" placeholder="Your Age" required />
-      <input class="glass-input" type="text" name="country" placeholder="Country Of Origin" autocomplete="country-name" required />
+  <section class="step" data-title="About you" hidden>
+    <h2>A little about you</h2>
+    <div class="two">
+      <input class="in" type="text" name="name" placeholder="First name" autocomplete="given-name" required>
+      <input class="in" type="text" name="lastname" placeholder="Last name" autocomplete="family-name" required>
     </div>
+    <input class="in" type="text" name="country" placeholder="Country you are coming from" autocomplete="country-name" required>
+    <div class="fld"><label for="occupation">What do you do?</label><select class="in" id="occupation" name="occupation" required><option value="" disabled selected>Choose</option><option>Remote worker / freelancer</option><option>Employed by a company</option><option>Business owner</option><option>Student</option><option>Retired</option><option>Other</option></select></div>
+    <div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required></textarea></div>
+  </section>
 
-    <div class="row">
-      <input class="glass-input" type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
-      <input class="glass-input" type="email" name="email" placeholder="E-mail" autocomplete="email" required />
+  <section class="step" data-title="How to reach you" hidden>
+    <h2>Where can we reach you?</h2>
+    <div class="two">
+      <input class="in" type="tel" name="phone" placeholder="Phone with country code" autocomplete="tel" pattern="[+0-9 ()\-]{7,}" required>
+      <input class="in" type="email" name="email" placeholder="E-mail" autocomplete="email" required>
     </div>
-
-    <fieldset class="choice-field">
-      <legend>Choose Gender:</legend>
-      <div class="chips">
-        <label class="chip">
-          <input type="radio" name="gender" value="Female" required>
-          <span>Female</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="gender" value="Male">
-          <span>Male</span>
-        </label>
+    <fieldset>
+      <legend>Your preferred app</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="contact_method" value="WhatsApp" required><span>WhatsApp</span></label>
+        <label class="opt"><input type="radio" name="contact_method" value="Telegram" required><span>Telegram</span></label>
+        <label class="opt"><input type="radio" name="contact_method" value="Viber" required><span>Viber</span></label>
+        <label class="opt"><input type="radio" name="contact_method" value="Signal" required><span>Signal</span></label>
+        <label class="opt"><input type="radio" name="contact_method" value="E-mail" required><span>E-mail</span></label>
       </div>
     </fieldset>
-
-    <fieldset class="choice-field">
-      <legend>How We Can Contact You:</legend>
-      <div class="chips">
-        <label class="chip">
-          <input type="radio" name="contact_method" value="WhatsApp" required>
-          <span>WhatsApp</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="contact_method" value="Telegram">
-          <span>Telegram</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="contact_method" value="E-mail">
-          <span>E-mail</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="contact_method" value="Viber">
-          <span>Viber</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="contact_method" value="Signal">
-          <span>Signal</span>
-        </label>
+    <fieldset>
+      <legend>Best time to message you <small>(Tbilisi time)</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="best_time" value="Morning 09-12" required><span>Morning</span></label>
+        <label class="opt"><input type="radio" name="best_time" value="Afternoon 12-17" required><span>Afternoon</span></label>
+        <label class="opt"><input type="radio" name="best_time" value="Evening 17-22" required><span>Evening</span></label>
       </div>
     </fieldset>
-
-    </section>
-
-    <section class="panel">
-
-    <div class="date-field">
-      <label for="arrival">Date of Arrival</label>
-      <input type="date" id="arrival" name="arrival_date" required />
-    </div>
-
-    <div class="date-field apartment-field">
-      <label for="apartment">Choose Apartment</label>
-      <select id="apartment" name="apartment" required>
-        <option value="" disabled selected>Choose Apartment</option>
-        <optgroup label="Block B">
-          <option value="B-4F">4th Floor - 1 Bedroom - 57m²</option>
-          <option value="B-14F">14th Floor - 1 Bedroom - 57m²</option>
-        </optgroup>
-        <optgroup label="Block A">
-          <option value="A-6F">6th Floor - 1 Bedroom - 61m²</option>
-        </optgroup>
-        <optgroup label="Block 23A">
-          <option value="23A-8F">8th Floor - 1 Bedroom - 49m²</option>
-        </optgroup>
-      </select>
-    </div>
-
-    <fieldset class="duration-field">
-      <legend>Choose Lease Duration</legend>
-
-      <label class="duration-card">
-        <input type="radio" name="duration_of_stay" value="6 Months - $700/month" required>
-        <span class="months">6 Months Lease</span>
-        <span class="price">$700 / month</span>
-      </label>
-
-      <label class="duration-card">
-        <input type="radio" name="duration_of_stay" value="12 Months - $675/month">
-        <span class="months">12 Months Lease</span>
-        <span class="price">$675 / month</span>
-      </label>
-
-      <label class="duration-card">
-        <input type="radio" name="duration_of_stay" value="18 Months - $650/month">
-        <span class="months">18 Months Lease</span>
-        <span class="price">$650 / month</span>
-      </label>
-
-      <label class="duration-card">
-        <input type="radio" name="duration_of_stay" value="24 Months - $625/month">
-        <span class="months">24 Months Lease</span>
-        <span class="price">$625 / month</span>
-      </label>
-
-      <label class="duration-card">
-        <input type="radio" name="duration_of_stay" value="30+ Months - $600/month">
-        <span class="months">30+ Months Lease</span>
-        <span class="price">$600 / month</span>
-      </label>
+    <fieldset>
+      <legend>How would you like to see the apartment?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="viewing" value="Video tour first" required><span>Video tour first</span></label>
+        <label class="opt"><input type="radio" name="viewing" value="In person" required><span>In person</span></label>
+      </div>
     </fieldset>
+    <label class="chk"><input type="checkbox" name="authorize_release" value="Yes" required><span>I agree that my details may be shared with the property owners and partner real estate agents handling my request. <b class="req">*</b></span></label>
+    <label class="chk"><input type="checkbox" name="confirm_accuracy" value="Yes" required><span>The information I gave is accurate. <b class="req">*</b></span></label>
+    <label class="chk"><input type="checkbox" name="agree_future_contact" value="Yes"><span>Contact me about future rental opportunities.</span></label>
+  </section>
 
-    </section>
+  <div class="nav"><button class="btn back" id="backBtn" type="button" hidden>Back</button><button class="btn next" id="nextBtn" type="button">Continue</button></div>
+  <p class="safe">Takes about 2 minutes. We reply during working hours, 09:00–22:00 Tbilisi time.</p>
+</form>
+</div>
 
-    <section class="panel">
-
-    <div class="about-field">
-      <label for="about">Tell Us About Yourself:</label>
-      <textarea id="about" name="about" rows="5" placeholder="Hobbies, interests, etc." required></textarea>
-    </div>
-
-    </section>
-
-    <section class="panel">
-
-    <div class="consent-list">
-      <label class="consent">
-        <input type="checkbox" name="authorize_release" value="Yes" required />
-        <span class="box"></span>
-        <span class="text">I authorize the release of my information to the apartment owner(s). <span class="req">*</span></span>
-      </label>
-
-      <label class="consent">
-        <input type="checkbox" name="confirm_accuracy" value="Yes" required />
-        <span class="box"></span>
-        <span class="text">I'm accountable for the accuracy and veracity of all disclosed information. <span class="req">*</span></span>
-      </label>
-
-      <label class="consent">
-        <input type="checkbox" name="agree_future_contact" value="Yes" />
-        <span class="box"></span>
-        <span class="text">I agree to be contacted regarding future opportunities and proposals.</span>
-      </label>
-    </div>
-
-    <div id="content">
-      <button id="sendBtn" class="send-btn" type="button" onclick="sendForm()">Send</button>
-    </div>
-    </section>
-  </form>
+<div id="thanks" hidden>
+  <h2>Thank you, we have your request.</h2>
+  <p style="color:var(--ink)">One of our agents will message you on your chosen app during working hours.</p>
+  <ol><li>We search Tbilisi for apartments that match your request.</li><li>You get a shortlist with photos or a video tour.</li><li>We arrange viewings and the lease.</li></ol>
+  <a class="wa" href="https://wa.me/995500190500" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  <p>🕒 Working hours: 09:00–22:00 (local time)</p>
+  <p>📲 WhatsApp: +995500190500 / @zazzestate</p>
+  <p>📍 Vakhtang Ninua Str. N3</p>
+</div>
+</main>
+<footer>ZZEstate · Tbilisi, Georgia</footer>
 
 <script>
-// Custom apartment dropdown. The real <select> stays in the form (hidden),
-// so validation and the submitted value work exactly as before.
-(function () {
-    var sel = document.getElementById("apartment");
-    if (!sel) return;
-    var dd = document.createElement("div");
-    dd.className = "dd";
-    sel.parentNode.insertBefore(dd, sel);
-    dd.appendChild(sel);
-    sel.tabIndex = -1;
-
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "dd-btn";
-    btn.setAttribute("aria-haspopup", "listbox");
-    btn.setAttribute("aria-expanded", "false");
-    btn.textContent = sel.options[0].text;
-
-    var list = document.createElement("div");
-    list.className = "dd-list";
-    list.setAttribute("role", "listbox");
-    list.hidden = true;
-
-    var opts = [];
-    var active = -1;
-
-    function addOption(o) {
-        var d = document.createElement("div");
-        d.className = "dd-opt";
-        d.setAttribute("role", "option");
-        d.textContent = o.text;
-        d.dataset.value = o.value;
-        d.addEventListener("click", function () { choose(d); });
-        list.appendChild(d);
-        opts.push(d);
-    }
-    Array.prototype.forEach.call(sel.children, function (ch) {
-        if (ch.tagName === "OPTGROUP") {
-            var g = document.createElement("div");
-            g.className = "dd-group";
-            g.textContent = ch.label;
-            list.appendChild(g);
-            Array.prototype.forEach.call(ch.children, addOption);
-        }
+(function(){
+  var f=document.getElementById("applyForm"),steps=[].slice.call(f.querySelectorAll(".step")),
+      next=document.getElementById("nextBtn"),back=document.getElementById("backBtn"),
+      cur=0;
+  function show(i){
+    cur=i;
+    steps.forEach(function(s,k){s.hidden=k!==i});
+    document.getElementById("progLabel").textContent="Step "+(i+1)+" of "+steps.length+" · "+steps[i].dataset.title;
+    document.getElementById("progBar").style.width=((i+1)/steps.length*100)+"%";
+    back.hidden=i===0;
+    next.textContent=i===steps.length-1?"Send my request":"Continue";
+    document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function sync(){
+    [].forEach.call(f.querySelectorAll("fieldset[data-multi]"),function(g){
+      var c=[].filter.call(g.querySelectorAll(".mc"),function(x){return x.checked}).map(function(x){return x.value});
+      g.querySelector('input[type=hidden]').value=c.join(", ")||"None selected";
+      if(!g.hasAttribute("data-optional"))g.querySelector(".mc").setCustomValidity(c.length?"":"Please choose at least one option");
     });
+  }
+  f.addEventListener("change",function(e){
+    var t=e.target;
+    if(t.classList.contains("mc")&&t.checked){
+      var all=t.closest("fieldset").querySelectorAll(".mc");
+      [].forEach.call(all,function(x){if(x!==t&&(t.hasAttribute("data-excl")||x.hasAttribute("data-excl")))x.checked=false});
+    }
+    sync();
+  });
+  function valid(){
+    sync();
+    var els=steps[cur].querySelectorAll("input,select,textarea");
+    for(var k=0;k<els.length;k++){if(!els[k].reportValidity())return false}
+    return true;
+  }
+  back.onclick=function(){show(cur-1)};
+  next.onclick=function(){
+    if(!valid())return;
+    if(cur<steps.length-1)show(cur+1);else sendForm();
+  };
 
-    dd.appendChild(btn);
-    dd.appendChild(list);
+  // lead attribution for affiliate traffic
+  var q=new URLSearchParams(location.search);
+  function set(n,v){var e=f.elements[n];if(e)e.value=v||""}
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){set(k,q.get(k))});
+  set("click_id",q.get("gclid")||q.get("fbclid")||q.get("ttclid")||q.get("click_id")||q.get("clickid")||"");
+  set("referrer",document.referrer);
+  set("landing_page",location.href);
+  try{set("client_timezone",Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+  var bmin=document.getElementById("bmin"),bmax=document.getElementById("bmax");
+  for(var p=500;p<=3000;p+=100){bmin.add(new Option("$"+p.toLocaleString("en-US"),p))}
+  for(var p=600;p<=3000;p+=100){bmax.add(new Option("$"+p.toLocaleString("en-US"),p))}
+  bmax.add(new Option("$3,000+","No limit"));
+  function chkBudget(){var lo=+bmin.value,hi=+bmax.value;bmax.setCustomValidity(lo&&hi&&hi<lo?"Maximum must be at least the minimum":"")}
+  bmin.onchange=bmax.onchange=chkBudget;
+  var d=new Date();document.getElementById("arrival").min=d.toISOString().slice(0,10);
 
-    function setActive(i) {
-        opts.forEach(function (o) { o.classList.remove("active"); });
-        active = i;
-        if (i >= 0) {
-            opts[i].classList.add("active");
-            opts[i].scrollIntoView({ block: "nearest" });
-        }
+  async function sendForm(){
+    set("submitted_at",new Date().toISOString());
+    sync();
+    next.disabled=true;next.textContent="Sending…";
+    try{
+      var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});
+      var j=await r.json();
+      if(r.ok&&j.success){
+        document.getElementById("panel").hidden=true;
+        document.getElementById("thanks").hidden=false;
+        window.scrollTo(0,0);
+        window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead"});
+      }else throw new Error(j.message||"failed");
+    }catch(e){
+      alert("Sorry, something went wrong and your details were not sent. Please try again or message us on WhatsApp: +995500190500");
+      next.disabled=false;next.textContent="Send my request";
     }
-    function open() {
-        list.hidden = false;
-        dd.classList.add("open");
-        btn.setAttribute("aria-expanded", "true");
-        var cur = opts.findIndex(function (o) { return o.getAttribute("aria-selected") === "true"; });
-        setActive(cur >= 0 ? cur : 0);
-    }
-    function close() {
-        list.hidden = true;
-        dd.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-    }
-    function choose(d) {
-        sel.value = d.dataset.value;
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        opts.forEach(function (o) { o.removeAttribute("aria-selected"); });
-        d.setAttribute("aria-selected", "true");
-        btn.textContent = d.textContent;
-        close();
-        btn.focus();
-    }
-
-    btn.addEventListener("click", function () { list.hidden ? open() : close(); });
-    btn.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            if (list.hidden) { open(); return; }
-            setActive(Math.max(0, Math.min(opts.length - 1, active + (e.key === "ArrowDown" ? 1 : -1))));
-        } else if (e.key === "Enter" && !list.hidden && active >= 0) {
-            e.preventDefault();
-            choose(opts[active]);
-        } else if (e.key === "Escape") {
-            close();
-        }
-    });
-    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) close(); });
+  }
 })();
-
-async function sendForm() {
-    var form = document.getElementById("applyForm");
-    var btn = document.getElementById("sendBtn");
-
-    // Checks every "required" field, including the two required checkboxes
-    if (!form.reportValidity()) {
-        return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-
-    try {
-        var response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Accept": "application/json" },
-            body: new FormData(form)
-        });
-        var result = await response.json();
-
-        if (response.ok && result.success) {
-            showThankYou();
-        } else {
-            throw new Error(result.message || "Submission failed");
-        }
-    } catch (error) {
-        alert("Sorry, something went wrong and your details were not sent. Please try again or message us on WhatsApp: +995500190500");
-        btn.disabled = false;
-        btn.textContent = "Send";
-    }
-}
-
-function showThankYou() {
-    document.body.style.justifyContent = "center";
-    document.body.innerHTML = `
-        <div style="max-width: 520px; width: 100%; padding: 36px 30px; border-radius: 12px; text-align: center; color: #fff;
-                    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
-                    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
-                    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);">
-            <h4 style="font-size: 22px; margin: 0 0 12px;">Thank you for reaching out to us!</h4>
-            <p style="font-size: 17px; margin: 0 0 15px;">We have received your application details and one of our agents will reach out to you shortly to discuss the next steps.</p>
-            <p style="font-size: 17px; margin: 0 0 15px;">In the meantime, feel free to message us directly if you have any urgent questions:</p>
-            <p style="font-size: 15px; margin: 4px 0;">🕒 Working Hours: 09:00 – 22:00 (Local Time)</p>
-            <p style="font-size: 15px; margin: 4px 0;">📲 Whatsapp: +995500190500 / @zazzestate</p>
-            <p style="font-size: 15px; margin: 4px 0;">📍 Location: Vakhtang Ninua Str. N3</p>
-        </div>
-    `;
-}
 </script>
-
 </body>
 </html>
