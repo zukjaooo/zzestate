@@ -220,6 +220,11 @@ footer{padding-bottom:84px}
 .wy .wi{width:26px;height:26px;margin-bottom:10px;fill:none;stroke:#a9dce5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .wy strong{margin:0 0 6px;font:700 16px/1.25 'Fraunces',serif}
 .wy span{margin-top:0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.76)}
+
+.why{display:flex;align-items:stretch;gap:14px;max-width:980px;margin:36px auto 6px;padding:0 16px}
+.wy{flex:1 1 0;min-width:0}
+@media(max-width:700px){.why{overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .wy{flex:0 0 80%;scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -344,12 +349,13 @@ footer{padding-bottom:84px}
   <p>📲 WhatsApp: +995500190500 / @zazzestate</p>
   <p>📍 Vakhtang Ninua Str. N3</p>
 </div>
+
+</main>
 <section class="why" id="why">
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span>Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</span></div>
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span>Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</span></div>
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span>We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</span></div>
 </section>
-</main>
 <div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
   <button class="mx" id="mClose" type="button" aria-label="Close">×</button>
