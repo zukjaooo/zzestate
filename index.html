@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find your apartment in Tbilisi – ZZEstate</title>
+<title>Rent or buy a home in Tbilisi – ZZEstate</title>
 <meta name="description" content="Tell us your budget, area and must-haves. We search Tbilisi and send you matching apartments for rent.">
 <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/873/873133.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,15 +84,147 @@ footer,footer a{color:#e3edf0}
 .brand{flex-wrap:wrap;column-gap:10px;row-gap:2px}
 .brand .tag{font-size:12px;font-weight:400;color:rgba(255,255,255,.62);padding-left:10px;border-left:1px solid rgba(255,255,255,.3)}
 @media(max-width:520px){.brand .tag{border-left:0;padding-left:0;flex-basis:100%;text-align:center}}
+
+/* frosted dark-glass form panel */
+.panel,#thanks{background:rgba(10,56,68,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 44px rgba(0,0,0,.3);color:#fff}
+.prog p{color:rgba(255,255,255,.75)}
+.bar{background:rgba(255,255,255,.2)}
+.bar i{background:#a9dce5}
+.step h2,#thanks h2{color:#fff}
+legend,.fld>label{color:#fff}
+legend small,.fld small,.hint{color:rgba(255,255,255,.7)}
+.in{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#fff;color-scheme:dark}
+.in::placeholder{color:rgba(255,255,255,.6)}
+.in:focus{background:rgba(255,255,255,.16);border-color:#a9dce5;box-shadow:0 0 0 3px rgba(169,220,229,.25)}
+select.in option{color:#10222b;background:#fff}
+.opt span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26);color:#fff}
+.opt:hover span{border-color:#a9dce5;background:rgba(255,255,255,.14)}
+.opt input:checked+span{background:#e9f6f8;border-color:#e9f6f8;color:#0a3844;font-weight:600}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(169,220,229,.45)}
+.chk{color:rgba(255,255,255,.9)}
+.chk input{accent-color:#a9dce5}
+.req{color:#a9dce5}
+.btn.next{background:#e9f6f8;color:#0a3844}
+.btn.next:hover{background:#fff}
+.btn.back{background:rgba(255,255,255,.14);color:#fff}
+.btn.back:hover{background:rgba(255,255,255,.22)}
+.safe{color:rgba(255,255,255,.65)}
+#thanks p{color:rgba(255,255,255,.78)}
+#thanks .wa{background:#e9f6f8;color:#0a3844}
+
+/* solid panel + motion */
+.panel,#thanks{background:#0b3f4d;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.14)}
+.panel{position:relative}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(169,220,229,.13),transparent 65%)}
+.bsum{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:#a9dce5}
+.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity 1.4s;filter:blur(2px) brightness(.55) saturate(.95);pointer-events:none}
+.bgv.on{opacity:1}
+body::before{animation:kb 45s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.15) translate3d(-1.5%,-1%,0)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.brand,h1,.lead{animation:up .8s both}
+.brand{animation-delay:.05s}h1{animation-delay:.2s}.lead{animation-delay:.35s}
+.facts span{animation:up .7s both}
+.facts span:nth-child(1){animation-delay:.5s}.facts span:nth-child(2){animation-delay:.62s}.facts span:nth-child(3){animation-delay:.74s}
+.panel{animation:up .8s .5s both}
+.step.fwd{animation:inR .4s cubic-bezier(.2,.7,.2,1) both}
+.step.back{animation:inL .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.opt:hover span{transform:translateY(-1px)}
+.opt:active span{transform:scale(.96)}
+.opt input:checked+span{animation:pop .28s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.btn{transition:transform .15s,box-shadow .2s,background .2s}
+.btn.next:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.btn:active{transform:scale(.97)}
+.ok{width:54px;height:54px;display:block;margin:0 0 12px}
+.ok circle,.ok path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .1s ease forwards}
+.ok circle{stroke:#a9dce5;stroke-width:2.5}.ok path{stroke:#e9f6f8;stroke-width:3.5;animation-delay:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* extra dynamics */
+.rot{display:inline-block;color:#a9dce5;font-style:italic}
+.rot.sw{animation:sw .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes sw{from{opacity:0;transform:translateY(55%) rotateX(60deg)}to{opacity:1;transform:none}}
+.orbs i{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(40px);opacity:.38;background:radial-gradient(circle,#5fb7c8,transparent 68%)}
+.orbs i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-10vmax;animation:dr1 22s ease-in-out infinite alternate}
+.orbs i:nth-child(2){width:38vmax;height:38vmax;right:-12vmax;top:28vh;animation:dr2 28s ease-in-out infinite alternate;opacity:.3}
+.orbs i:nth-child(3){width:34vmax;height:34vmax;left:20vw;bottom:-18vmax;animation:dr1 26s ease-in-out infinite alternate-reverse;opacity:.28}
+@keyframes dr1{to{transform:translate(12vw,9vh) scale(1.2)}}
+@keyframes dr2{to{transform:translate(-14vw,-10vh) scale(1.15)}}
+.cglow{position:fixed;left:0;top:0;width:440px;height:440px;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(169,220,229,.28),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
+@media(pointer:coarse){.cglow{display:none}}
+.hero .wrap{transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-6px));transition:transform .25s ease-out}
+.panel{animation:up .8s .5s backwards;transition:transform .2s ease-out}
+.btn{position:relative;overflow:hidden}
+.btn.next{transform:translate(var(--tx,0px),var(--ty,0px));animation:ring 2.4s 1.5s infinite}
+.btn.next:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 2px))}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(233,246,248,.5)}70%,100%{box-shadow:0 0 0 16px rgba(233,246,248,0)}}
+.rip{position:absolute;border-radius:50%;background:rgba(10,56,68,.28);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+.btn.back .rip{background:rgba(255,255,255,.3)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.step>*{animation:up .5s both}
+.step>:nth-child(2){animation-delay:.05s}.step>:nth-child(3){animation-delay:.1s}.step>:nth-child(4){animation-delay:.15s}.step>:nth-child(5){animation-delay:.2s}.step>:nth-child(6){animation-delay:.25s}.step>:nth-child(7){animation-delay:.3s}.step>:nth-child(8){animation-delay:.35s}
+
+/* editorial touches */
+.brand .lw{font:700 24px 'Fraunces',serif;letter-spacing:.05em}
+.brand .lt{display:inline-block;animation:lt .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*80ms + 150ms)}
+@keyframes lt{from{opacity:0;transform:translateY(.7em) rotate(8deg);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;text-align:center}
+.wy{padding:14px 8px;border-top:1px solid rgba(255,255,255,.3)}
+.wy b{display:block;font:700 30px/1.1 'Fraunces',serif;color:#e9f6f8}
+.wy span{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.72)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.wy:nth-child(2){transition-delay:.12s}.wy:nth-child(3){transition-delay:.24s}
+.fab{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:50}
+.fab>*{font:600 13px 'Instrument Sans',sans-serif;padding:11px 18px;border-radius:99px;border:1px solid transparent;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.38);transition:transform .15s,background .2s}
+.fab>*:hover{transform:translateY(-2px)}
+.callbtn{background:#e9f6f8;color:#0a3844}
+.wabtn{background:#0f4c5c;color:#fff;border-color:rgba(255,255,255,.4)!important}
+footer{padding-bottom:84px}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(5,25,31,.72);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}}
+.mbox{position:relative;width:min(380px,100%);background:#0b3f4d;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:up .35s both}
+.mbox h3{font:700 21px 'Fraunces',serif;margin:0 0 6px}
+.mbox p{font-size:13px;color:rgba(255,255,255,.75);margin:0 0 14px}
+.mbox .in{margin-bottom:10px}.mbox .chk{margin-bottom:14px}
+.mx{position:absolute;right:10px;top:6px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.btn.go{width:100%;background:#e9f6f8;color:#0a3844}.btn.go:hover{background:#fff}
+.mok{font-size:15px!important;color:#fff!important;margin:6px 0 0!important}
+@media(max-width:520px){.fab{left:12px;right:12px;bottom:12px}.fab>*{flex:1;text-align:center}.brand .lw{font-size:21px}.wy b{font-size:25px}}
+
+.wy strong{display:block;margin-top:4px;font-size:14px;color:#fff}
+.wy span{font-size:12.5px}
+.wy b{font-size:26px;color:#a9dce5}
+
+.sub{margin:-6px 0 0;font-size:13px;color:rgba(255,255,255,.72)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goal{position:relative;cursor:pointer}
+.goal input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.goal span{display:block;padding:26px 12px;text-align:center;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.08);transition:.2s}
+.goal b{display:block;font:700 19px 'Fraunces',serif}
+.goal small{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.7)}
+.goal:hover span{border-color:#a9dce5;transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.goal input:checked+span{background:#e9f6f8;border-color:#e9f6f8;color:#0a3844}
+.goal input:checked+span small{color:#35606b}
+.goal input:focus-visible+span{box-shadow:0 0 0 3px rgba(169,220,229,.45)}
+.skip{display:block;margin:-4px auto 12px;background:none;border:0;color:rgba(255,255,255,.75);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.skip:hover{color:#fff}
 </style>
 </head>
 <body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="cglow" id="cglow" aria-hidden="true"></div>
+<video class="bgv" id="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video>
 <header class="hero"><div class="wrap">
   <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
   <div class="frame">
-    <h1>Find your home in Tbilisi.</h1>
-    <p class="lead">Tell us what you need. We search the city and send you apartments that match.</p>
-    <div class="facts"><span>Rentals from <b>$500</b> / month</span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
+    <h1>Find your <span class="rot" id="rot">cozy</span> home in Tbilisi.</h1>
+    <p class="lead">Rent or buy: tell us what you need and we search the city for matches.</p>
+    <div class="facts"><span>Rentals from <b>$<span id="cnt">500</span></b> / month</span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
   </div>
 </div></header>
 
@@ -103,109 +235,145 @@ footer,footer a{color:#e3edf0}
   <input type="hidden" name="subject" value="New rental request - ZZEstate">
   <input type="hidden" name="from_name" value="ZZEstate Website">
   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="click_id"><input type="hidden" name="referrer"><input type="hidden" name="landing_page"><input type="hidden" name="submitted_at"><input type="hidden" name="client_timezone">
+  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="click_id"><input type="hidden" name="referrer"><input type="hidden" name="landing_page"><input type="hidden" name="submitted_at"><input type="hidden" name="client_timezone"><input type="hidden" name="lead_id">
 
-  <div class="prog"><p id="progLabel">Step 1 of 4 · Your home</p><div class="bar"><i id="progBar"></i></div></div>
+  <div class="prog"><p id="progLabel">Step 1 of 9 · Contact · 11%</p><div class="bar"><i id="progBar" style="width:11%"></i></div></div>
 
-  <section class="step" data-title="Your home">
-    <h2>What are you looking for?</h2>
-    <fieldset><legend>Monthly budget (USD)</legend>
-      <div class="two"><select class="in" id="bmin" name="budget_min" required><option value="" disabled selected>From</option></select><select class="in" id="bmax" name="budget_max" required><option value="" disabled selected>To</option></select></div>
-    </fieldset>
-    <fieldset data-multi="bedrooms"><legend>Bedrooms <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Studio"><span>Studio</span></label><label class="opt"><input type="checkbox" class="mc" value="1"><span>1</span></label><label class="opt"><input type="checkbox" class="mc" value="2"><span>2</span></label><label class="opt"><input type="checkbox" class="mc" value="3"><span>3</span></label><label class="opt"><input type="checkbox" class="mc" value="4+"><span>4+</span></label></div><input type="hidden" name="bedrooms"></fieldset>
-    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Vake"><span>Vake</span></label><label class="opt"><input type="checkbox" class="mc" value="Saburtalo"><span>Saburtalo</span></label><label class="opt"><input type="checkbox" class="mc" value="Vera"><span>Vera</span></label><label class="opt"><input type="checkbox" class="mc" value="Sololaki / Old Tbilisi"><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input type="checkbox" class="mc" value="Mtatsminda"><span>Mtatsminda</span></label><label class="opt"><input type="checkbox" class="mc" value="Chugureti"><span>Chugureti</span></label><label class="opt"><input type="checkbox" class="mc" value="Avlabari"><span>Avlabari</span></label><label class="opt"><input type="checkbox" class="mc" value="Didube"><span>Didube</span></label><label class="opt"><input type="checkbox" class="mc" value="Isani"><span>Isani</span></label><label class="opt"><input type="checkbox" class="mc" value="Gldani"><span>Gldani</span></label><label class="opt"><input type="checkbox" class="mc" value="Nadzaladevi"><span>Nadzaladevi</span></label><label class="opt"><input type="checkbox" class="mc" value="Digomi"><span>Digomi</span></label><label class="opt"><input type="checkbox" class="mc" value="Varketili"><span>Varketili</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Open to suggestions"><span>Open to suggestions</span></label></div><input type="hidden" name="district"></fieldset>
-    <fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Up to 40 m²"><span>Up to 40 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="40–60 m²"><span>40–60 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="60–80 m²"><span>60–80 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="80–100 m²"><span>80–100 m²</span></label><label class="opt"><input type="checkbox" class="mc" value="100+ m²"><span>100+ m²</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Any"><span>Any</span></label></div><input type="hidden" name="size"></fieldset>
-    <fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Low (1–4)"><span>Low (1–4)</span></label><label class="opt"><input type="checkbox" class="mc" value="Middle (5–9)"><span>Middle (5–9)</span></label><label class="opt"><input type="checkbox" class="mc" value="High (10+)"><span>High (10+)</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="No preference"><span>No preference</span></label></div><input type="hidden" name="floor"></fieldset>
+  <section class="step" data-title="Contact">
+    <h2>Let's get you started</h2><p class="sub">Leave your contact details first. Your wishes come next, so we can always reach you.</p>
+    <div class="two">
+<input autocomplete="given-name" class="in" name="name" placeholder="First name" required="" type="text"/>
+<input autocomplete="family-name" class="in" name="lastname" placeholder="Last name" required="" type="text"/>
+</div><div class="two">
+<input autocomplete="tel" class="in" name="phone" pattern="[+0-9 ()\-]{7,}" placeholder="Phone with country code" required="" type="tel"/>
+<input autocomplete="email" class="in" name="email" placeholder="E-mail" required="" type="email"/>
+</div><label class="chk"><input name="authorize_release" required="" type="checkbox" value="Yes"/><span>I agree that my details may be shared with the property owners and partner real estate agents handling my request. <b class="req">*</b></span></label>
   </section>
 
-  <section class="step" data-title="Details" hidden>
-    <h2>Make it yours</h2>
-    <fieldset data-multi="must_haves" data-optional=1><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Furnished"><span>Furnished</span></label><label class="opt"><input type="checkbox" class="mc" value="Balcony"><span>Balcony</span></label><label class="opt"><input type="checkbox" class="mc" value="Parking"><span>Parking</span></label><label class="opt"><input type="checkbox" class="mc" value="Air conditioning"><span>Air conditioning</span></label><label class="opt"><input type="checkbox" class="mc" value="Elevator"><span>Elevator</span></label><label class="opt"><input type="checkbox" class="mc" value="Pet-friendly"><span>Pet-friendly</span></label><label class="opt"><input type="checkbox" class="mc" value="Near metro"><span>Near metro</span></label><label class="opt"><input type="checkbox" class="mc" value="Fast internet for work"><span>Fast internet for work</span></label></div><input type="hidden" name="must_haves"></fieldset>
-    <fieldset data-multi="duration_of_stay"><legend>Lease length <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="6 months"><span>6 months</span></label><label class="opt"><input type="checkbox" class="mc" value="12 months"><span>12 months</span></label><label class="opt"><input type="checkbox" class="mc" value="18 months"><span>18 months</span></label><label class="opt"><input type="checkbox" class="mc" value="24 months"><span>24 months</span></label><label class="opt"><input type="checkbox" class="mc" value="30+ months"><span>30+ months</span></label><label class="opt"><input type="checkbox" class="mc" data-excl=1 value="Not sure yet"><span>Not sure yet</span></label></div><input type="hidden" name="duration_of_stay"></fieldset>
-    <div class="two">
-      <div class="fld"><label for="arrival">Move-in date</label><input class="in" type="date" id="arrival" name="arrival_date" required></div>
-      <div class="fld"><label for="occupants">Who is moving in?</label><select class="in" id="occupants" name="occupants" required><option value="" disabled selected>Choose</option><option>Just me</option><option>2 people</option><option>3 people</option><option>4 or more</option></select></div>
-    </div>
-    <fieldset><legend>Pets</legend><div class="opts"><label class="opt"><input type="radio" name="pets" value="No pets" required><span>No pets</span></label><label class="opt"><input type="radio" name="pets" value="Cat" required><span>Cat</span></label><label class="opt"><input type="radio" name="pets" value="Dog" required><span>Dog</span></label><label class="opt"><input type="radio" name="pets" value="Other pet" required><span>Other pet</span></label></div></fieldset>
-    <fieldset><legend>Smoking</legend><div class="opts"><label class="opt"><input type="radio" name="smoking" value="Non-smoker" required><span>Non-smoker</span></label><label class="opt"><input type="radio" name="smoking" value="Smoker" required><span>Smoker</span></label></div></fieldset>
+  <section class="step" data-title="Goal" hidden>
+    <h2>Are you looking to rent or buy?</h2>
+    <fieldset><legend class="sr">Rent or buy</legend><div class="goals"><label class="goal"><input type="radio" name="intent" value="rent" required><span><b>I want to rent</b><small>A home to live in</small></span></label><label class="goal"><input type="radio" name="intent" value="buy" required><span><b>I want to buy</b><small>An apartment or a house</small></span></label></div></fieldset>
   </section>
 
-  <section class="step" data-title="About you" hidden>
-    <h2>A little about you</h2>
-    <div class="two">
-      <input class="in" type="text" name="name" placeholder="First name" autocomplete="given-name" required>
-      <input class="in" type="text" name="lastname" placeholder="Last name" autocomplete="family-name" required>
-    </div>
-    <input class="in" type="text" name="country" placeholder="Country you are coming from" autocomplete="country-name" required>
-    <div class="fld"><label for="occupation">What do you do?</label><select class="in" id="occupation" name="occupation" required><option value="" disabled selected>Choose</option><option>Remote worker / freelancer</option><option>Employed by a company</option><option>Business owner</option><option>Student</option><option>Retired</option><option>Other</option></select></div>
-    <div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required></textarea></div>
+  <section class="step" data-title="Budget" hidden>
+    <h2>What is your budget?</h2>
+    <fieldset data-for="rent"><legend>Monthly rent (USD)</legend>
+<div class="two"><select class="in" id="bmin" name="budget_min" required=""><option disabled="" selected="" value="">From</option></select><select class="in" id="bmax" name="budget_max" required=""><option disabled="" selected="" value="">To</option></select></div><p class="bsum" id="bsum"></p>
+</fieldset><fieldset data-for="buy" hidden><legend>Purchase price (USD)</legend><div class="two"><select class="in" id="pmin" name="price_min" required><option value="" disabled selected>From</option></select><select class="in" id="pmax" name="price_max" required><option value="" disabled selected>To</option></select></div><p class="bsum" id="psum"></p></fieldset><fieldset data-multi="bedrooms"><legend>Bedrooms <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Studio"/><span>Studio</span></label><label class="opt"><input class="mc" type="checkbox" value="1"/><span>1</span></label><label class="opt"><input class="mc" type="checkbox" value="2"/><span>2</span></label><label class="opt"><input class="mc" type="checkbox" value="3"/><span>3</span></label><label class="opt"><input class="mc" type="checkbox" value="4+"/><span>4+</span></label></div><input name="bedrooms" type="hidden"/></fieldset>
   </section>
 
-  <section class="step" data-title="How to reach you" hidden>
-    <h2>Where can we reach you?</h2>
-    <div class="two">
-      <input class="in" type="tel" name="phone" placeholder="Phone with country code" autocomplete="tel" pattern="[+0-9 ()\-]{7,}" required>
-      <input class="in" type="email" name="email" placeholder="E-mail" autocomplete="email" required>
-    </div>
+  <section class="step" data-title="Location" hidden>
+    <h2>Where in Tbilisi?</h2>
+    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Vake"/><span>Vake</span></label><label class="opt"><input class="mc" type="checkbox" value="Saburtalo"/><span>Saburtalo</span></label><label class="opt"><input class="mc" type="checkbox" value="Vera"/><span>Vera</span></label><label class="opt"><input class="mc" type="checkbox" value="Sololaki / Old Tbilisi"/><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input class="mc" type="checkbox" value="Mtatsminda"/><span>Mtatsminda</span></label><label class="opt"><input class="mc" type="checkbox" value="Chugureti"/><span>Chugureti</span></label><label class="opt"><input class="mc" type="checkbox" value="Avlabari"/><span>Avlabari</span></label><label class="opt"><input class="mc" type="checkbox" value="Didube"/><span>Didube</span></label><label class="opt"><input class="mc" type="checkbox" value="Isani"/><span>Isani</span></label><label class="opt"><input class="mc" type="checkbox" value="Gldani"/><span>Gldani</span></label><label class="opt"><input class="mc" type="checkbox" value="Nadzaladevi"/><span>Nadzaladevi</span></label><label class="opt"><input class="mc" type="checkbox" value="Digomi"/><span>Digomi</span></label><label class="opt"><input class="mc" type="checkbox" value="Varketili"/><span>Varketili</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Open to suggestions"/><span>Open to suggestions</span></label></div><input name="district" type="hidden"/></fieldset><fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Up to 40 m²"/><span>Up to 40 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="40–60 m²"/><span>40–60 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="60–80 m²"/><span>60–80 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="80–100 m²"/><span>80–100 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="100+ m²"/><span>100+ m²</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Any"/><span>Any</span></label></div><input name="size" type="hidden"/></fieldset>
+  </section>
+
+  <section class="step" data-title="Preferences" hidden>
+    <h2>What matters to you?</h2>
+    <fieldset data-multi="property_type"><legend>Property type <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Apartment"><span>Apartment</span></label><label class="opt"><input type="checkbox" class="mc" value="House / villa"><span>House / villa</span></label><label class="opt"><input type="checkbox" class="mc" value="Townhouse"><span>Townhouse</span></label></div><input type="hidden" name="property_type"></fieldset><fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Low (1–4)"/><span>Low (1–4)</span></label><label class="opt"><input class="mc" type="checkbox" value="Middle (5–9)"/><span>Middle (5–9)</span></label><label class="opt"><input class="mc" type="checkbox" value="High (10+)"/><span>High (10+)</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="No preference"/><span>No preference</span></label></div><input name="floor" type="hidden"/></fieldset><fieldset data-multi="must_haves" data-optional="1"><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Furnished"/><span>Furnished</span></label><label class="opt"><input class="mc" type="checkbox" value="Balcony"/><span>Balcony</span></label><label class="opt"><input class="mc" type="checkbox" value="Parking"/><span>Parking</span></label><label class="opt"><input class="mc" type="checkbox" value="Air conditioning"/><span>Air conditioning</span></label><label class="opt"><input class="mc" type="checkbox" value="Elevator"/><span>Elevator</span></label><label class="opt"><input class="mc" type="checkbox" value="Pet-friendly"/><span>Pet-friendly</span></label><label class="opt"><input class="mc" type="checkbox" value="Near metro"/><span>Near metro</span></label><label class="opt"><input class="mc" type="checkbox" value="Fast internet for work"/><span>Fast internet for work</span></label></div><input name="must_haves" type="hidden"/></fieldset>
+  </section>
+
+  <section class="step" data-title="Lease" data-for="rent" hidden>
+    <h2>When and for how long?</h2>
+    <fieldset data-multi="duration_of_stay"><legend>Lease length <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="6 months"/><span>6 months</span></label><label class="opt"><input class="mc" type="checkbox" value="12 months"/><span>12 months</span></label><label class="opt"><input class="mc" type="checkbox" value="18 months"/><span>18 months</span></label><label class="opt"><input class="mc" type="checkbox" value="24 months"/><span>24 months</span></label><label class="opt"><input class="mc" type="checkbox" value="30+ months"/><span>30+ months</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Not sure yet"/><span>Not sure yet</span></label></div><input name="duration_of_stay" type="hidden"/></fieldset><div class="two">
+<div class="fld"><label for="arrival">Move-in date</label><input class="in" id="arrival" name="arrival_date" required="" type="date"/></div>
+<div class="fld"><label for="occupants">Who is moving in?</label><select class="in" id="occupants" name="occupants" required=""><option disabled="" selected="" value="">Choose</option><option>Just me</option><option>2 people</option><option>3 people</option><option>4 or more</option></select></div>
+</div>
+  </section>
+
+  <section class="step" data-title="Household" data-for="rent" hidden>
+    <h2>Who is moving in?</h2>
+    <fieldset><legend>Pets</legend><div class="opts"><label class="opt"><input name="pets" required="" type="radio" value="No pets"/><span>No pets</span></label><label class="opt"><input name="pets" required="" type="radio" value="Cat"/><span>Cat</span></label><label class="opt"><input name="pets" required="" type="radio" value="Dog"/><span>Dog</span></label><label class="opt"><input name="pets" required="" type="radio" value="Other pet"/><span>Other pet</span></label></div></fieldset><fieldset><legend>Smoking</legend><div class="opts"><label class="opt"><input name="smoking" required="" type="radio" value="Non-smoker"/><span>Non-smoker</span></label><label class="opt"><input name="smoking" required="" type="radio" value="Smoker"/><span>Smoker</span></label></div></fieldset><div class="fld"><label for="occupation">What do you do?</label><select class="in" id="occupation" name="occupation" required=""><option disabled="" selected="" value="">Choose</option><option>Remote worker / freelancer</option><option>Employed by a company</option><option>Business owner</option><option>Student</option><option>Retired</option><option>Other</option></select></div>
+  </section>
+
+  <section class="step" data-title="Purchase" data-for="buy" hidden>
+    <h2>About your purchase</h2>
+    <fieldset><legend>Main purpose</legend><div class="opts"><label class="opt"><input type="radio" name="purpose" value="Living" required><span>Living</span></label><label class="opt"><input type="radio" name="purpose" value="Investment" required><span>Investment</span></label><label class="opt"><input type="radio" name="purpose" value="Holiday home" required><span>Holiday home</span></label></div></fieldset><fieldset><legend>How will you pay?</legend><div class="opts"><label class="opt"><input type="radio" name="financing" value="Cash" required><span>Cash</span></label><label class="opt"><input type="radio" name="financing" value="Mortgage" required><span>Mortgage</span></label><label class="opt"><input type="radio" name="financing" value="Developer installments" required><span>Developer installments</span></label><label class="opt"><input type="radio" name="financing" value="Not sure yet" required><span>Not sure yet</span></label></div></fieldset><div class="fld"><label for="timeline">When do you want to buy?</label><select class="in" id="timeline" name="purchase_timeline" required><option value="" disabled selected>Choose</option><option>As soon as possible</option><option>Within 1–3 months</option><option>In 3–6 months</option><option>In 6+ months</option><option>Just exploring</option></select></div>
+  </section>
+
+  <section class="step" data-title="Reach you" hidden>
+    <h2>How should we reach you?</h2>
     <fieldset>
-      <legend>Your preferred app</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="contact_method" value="WhatsApp" required><span>WhatsApp</span></label>
-        <label class="opt"><input type="radio" name="contact_method" value="Telegram" required><span>Telegram</span></label>
-        <label class="opt"><input type="radio" name="contact_method" value="Viber" required><span>Viber</span></label>
-        <label class="opt"><input type="radio" name="contact_method" value="Signal" required><span>Signal</span></label>
-        <label class="opt"><input type="radio" name="contact_method" value="E-mail" required><span>E-mail</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Best time to message you <small>(Tbilisi time)</small></legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="best_time" value="Morning 09-12" required><span>Morning</span></label>
-        <label class="opt"><input type="radio" name="best_time" value="Afternoon 12-17" required><span>Afternoon</span></label>
-        <label class="opt"><input type="radio" name="best_time" value="Evening 17-22" required><span>Evening</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>How would you like to see the apartment?</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="viewing" value="Video tour first" required><span>Video tour first</span></label>
-        <label class="opt"><input type="radio" name="viewing" value="In person" required><span>In person</span></label>
-      </div>
-    </fieldset>
-    <label class="chk"><input type="checkbox" name="authorize_release" value="Yes" required><span>I agree that my details may be shared with the property owners and partner real estate agents handling my request. <b class="req">*</b></span></label>
-    <label class="chk"><input type="checkbox" name="confirm_accuracy" value="Yes" required><span>The information I gave is accurate. <b class="req">*</b></span></label>
-    <label class="chk"><input type="checkbox" name="agree_future_contact" value="Yes"><span>Contact me about future rental opportunities.</span></label>
+<legend>Your preferred app</legend>
+<div class="opts">
+<label class="opt"><input name="contact_method" required="" type="radio" value="WhatsApp"/><span>WhatsApp</span></label>
+<label class="opt"><input name="contact_method" required="" type="radio" value="Telegram"/><span>Telegram</span></label>
+<label class="opt"><input name="contact_method" required="" type="radio" value="Viber"/><span>Viber</span></label>
+<label class="opt"><input name="contact_method" required="" type="radio" value="Signal"/><span>Signal</span></label>
+<label class="opt"><input name="contact_method" required="" type="radio" value="E-mail"/><span>E-mail</span></label>
+</div>
+</fieldset><fieldset>
+<legend>Best time to message you <small>(Tbilisi time)</small></legend>
+<div class="opts">
+<label class="opt"><input name="best_time" required="" type="radio" value="Morning 09-12"/><span>Morning</span></label>
+<label class="opt"><input name="best_time" required="" type="radio" value="Afternoon 12-17"/><span>Afternoon</span></label>
+<label class="opt"><input name="best_time" required="" type="radio" value="Evening 17-22"/><span>Evening</span></label>
+</div>
+</fieldset><fieldset>
+<legend>How would you like to see the apartment?</legend>
+<div class="opts">
+<label class="opt"><input name="viewing" required="" type="radio" value="Video tour first"/><span>Video tour first</span></label>
+<label class="opt"><input name="viewing" required="" type="radio" value="In person"/><span>In person</span></label>
+</div>
+</fieldset>
+  </section>
+
+  <section class="step" data-title="Finish" hidden>
+    <h2>Last step, almost done!</h2>
+    <div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required=""></textarea></div><label class="chk"><input name="confirm_accuracy" required="" type="checkbox" value="Yes"/><span>The information I gave is accurate. <b class="req">*</b></span></label><label class="chk"><input name="agree_future_contact" type="checkbox" value="Yes"/><span>Contact me about future rental opportunities.</span></label>
   </section>
 
   <div class="nav"><button class="btn back" id="backBtn" type="button" hidden>Back</button><button class="btn next" id="nextBtn" type="button">Continue</button></div>
-  <p class="safe">Takes about 2 minutes. We reply during working hours, 09:00–22:00 Tbilisi time.</p>
+  <button class="skip" id="skipBtn" type="button" hidden>Skip the rest, contact me now</button>
+  <p class="safe">Your contact details are saved when you continue, so we can reach you even if you stop here. We reply 09:00–22:00 Tbilisi time.</p>
 </form>
 </div>
 
 <div id="thanks" hidden>
+  <svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/><path d="M15 27l8 8 14-16" pathLength="1"/></svg>
   <h2>Thank you, we have your request.</h2>
-  <p style="color:var(--ink)">One of our agents will message you on your chosen app during working hours.</p>
-  <ol><li>We search Tbilisi for apartments that match your request.</li><li>You get a shortlist with photos or a video tour.</li><li>We arrange viewings and the lease.</li></ol>
+  <p style="color:#fff">One of our agents will message you on your chosen app during working hours.</p>
+  <ol><li>We search Tbilisi for properties that match your request.</li><li>You get a shortlist with photos or a video tour.</li><li>We arrange viewings and the lease.</li></ol>
   <a class="wa" href="https://wa.me/995500190500" target="_blank" rel="noopener">Message us on WhatsApp</a>
   <p>🕒 Working hours: 09:00–22:00 (local time)</p>
   <p>📲 WhatsApp: +995500190500 / @zazzestate</p>
   <p>📍 Vakhtang Ninua Str. N3</p>
 </div>
+<section class="why" id="why">
+  <div class="wy rv"><b>01</b><strong>Tell us what you need</strong><span>Rent or buy, budget, area and must-haves.</span></div>
+  <div class="wy rv"><b>02</b><strong>We search Tbilisi</strong><span>We look for homes that fit your request.</span></div>
+  <div class="wy rv"><b>03</b><strong>Get your shortlist</strong><span>Photos or a video tour, then viewings and the contract.</span></div>
+</section>
 </main>
+<div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <button class="mx" id="mClose" type="button" aria-label="Close">×</button>
+  <h3 id="mt">Request a call</h3>
+  <p>Leave your number and we will call or message you during working hours (09:00–22:00, Tbilisi time).</p>
+  <form id="callForm" novalidate>
+    <input type="hidden" name="access_key" value="71c392c1-0689-4ebb-8ac2-ece6e89e9db2"><input type="hidden" name="subject" value="Call request - ZZEstate"><input type="hidden" name="from_name" value="ZZEstate Website"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <input class="in" type="text" name="name" placeholder="Your name" autocomplete="given-name" required>
+    <input class="in" type="tel" name="phone" placeholder="Phone with country code" autocomplete="tel" pattern="[+0-9 ()\-]{7,}" required>
+    <label class="chk"><input type="checkbox" name="authorize_release" value="Yes" required><span>I agree that my details may be shared with property owners and partner agents handling my request. <b class="req">*</b></span></label>
+    <button class="btn go" id="callSend" type="submit">Call me back</button>
+  </form>
+  <p class="mok" id="mok" hidden>Thank you! We will contact you shortly.</p>
+</div></div>
 <footer>ZZEstate · Tbilisi, Georgia</footer>
 
 <script>
 (function(){
-  var f=document.getElementById("applyForm"),steps=[].slice.call(f.querySelectorAll(".step")),
+  var f=document.getElementById("applyForm"),all=[].slice.call(f.querySelectorAll(".step")),steps=all.slice(),intent="",
       next=document.getElementById("nextBtn"),back=document.getElementById("backBtn"),
       cur=0;
   function show(i){
+    var dir=i>=cur?"fwd":"back";
     cur=i;
-    steps.forEach(function(s,k){s.hidden=k!==i});
-    document.getElementById("progLabel").textContent="Step "+(i+1)+" of "+steps.length+" · "+steps[i].dataset.title;
+    all.forEach(function(s){s.hidden=s!==steps[i]});
+    var st=steps[i];st.classList.remove("fwd","back");void st.offsetWidth;st.classList.add(dir);
+    document.getElementById("progLabel").textContent="Step "+(i+1)+" of "+steps.length+" · "+steps[i].dataset.title+" · "+Math.round((i+1)/steps.length*100)+"%";
     document.getElementById("progBar").style.width=((i+1)/steps.length*100)+"%";
-    back.hidden=i===0;
-    next.textContent=i===steps.length-1?"Send my request":"Continue";
+    back.hidden=i===0;skipB.hidden=i<2||i>=steps.length-1;
+    next.textContent=i===steps.length-1?"Send my request":i>=steps.length-2?"Almost there →":i%2?"Nice, keep going →":"Continue";
     document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function sync(){
@@ -232,6 +400,7 @@ footer,footer a{color:#e3edf0}
   back.onclick=function(){show(cur-1)};
   next.onclick=function(){
     if(!valid())return;
+    if(cur===0)sendPartial();
     if(cur<steps.length-1)show(cur+1);else sendForm();
   };
 
@@ -248,20 +417,115 @@ footer,footer a{color:#e3edf0}
   for(var p=600;p<=3000;p+=100){bmax.add(new Option("$"+p.toLocaleString("en-US"),p))}
   bmax.add(new Option("$3,000+","No limit"));
   function chkBudget(){var lo=+bmin.value,hi=+bmax.value;bmax.setCustomValidity(lo&&hi&&hi<lo?"Maximum must be at least the minimum":"")}
-  bmin.onchange=bmax.onchange=chkBudget;
+  function bsum(){var lo=+bmin.value,hi=+bmax.value,el=document.getElementById("bsum");
+    el.textContent=lo?"$"+lo.toLocaleString("en-US")+" – "+(hi?"$"+hi.toLocaleString("en-US"):(bmax.value?"no upper limit":"…"))+" per month":"";}
+  bmin.onchange=bmax.onchange=function(){chkBudget();bsum()};
+  var pn=document.getElementById("panel");
+  pn.addEventListener("pointermove",function(e){var r=pn.getBoundingClientRect();pn.style.setProperty("--mx",(e.clientX-r.left)+"px");pn.style.setProperty("--my",(e.clientY-r.top)+"px")});
+  var v=document.getElementById("bgv");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.remove()}
+  else{v.addEventListener("playing",function(){v.classList.add("on")});v.play&&v.play().catch(function(){})}
   var d=new Date();document.getElementById("arrival").min=d.toISOString().slice(0,10);
 
-  async function sendForm(){
+  var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches,root=document.documentElement;
+  // rotating word in headline
+  var rw=["cozy","sunny","modern","quiet","perfect"],ri=0,rot=document.getElementById("rot");
+  if(!rm)setInterval(function(){ri=(ri+1)%rw.length;rot.textContent=rw[ri];rot.classList.remove("sw");void rot.offsetWidth;rot.classList.add("sw")},2300);
+  // count-up price
+  var cnt=document.getElementById("cnt");
+  if(!rm){cnt.textContent="0";setTimeout(function(){var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1300,1);cnt.textContent=Math.round(500*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)},700)}
+  // pointer effects: page glow, parallax, magnetic button, panel tilt
+  var cg=document.getElementById("cglow");
+  if(fine&&!rm){
+    document.addEventListener("pointermove",function(e){
+      cg.style.opacity=1;cg.style.transform="translate3d("+(e.clientX-220)+"px,"+(e.clientY-220)+"px,0)";
+      root.style.setProperty("--px",e.clientX/innerWidth*2-1);root.style.setProperty("--py",e.clientY/innerHeight*2-1);
+      var r=next.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+      if(Math.hypot(dx,dy)<120&&!next.disabled){next.style.setProperty("--tx",dx*.22+"px");next.style.setProperty("--ty",dy*.3+"px")}
+      else{next.style.setProperty("--tx","0px");next.style.setProperty("--ty","0px")}
+    });
+    pn.addEventListener("pointermove",function(e){var r=pn.getBoundingClientRect();pn.style.transform="perspective(1100px) rotateX("+(-((e.clientY-r.top)/r.height-.5)*2.2)+"deg) rotateY("+(((e.clientX-r.left)/r.width-.5)*2.2)+"deg)"});
+    pn.addEventListener("pointerleave",function(){pn.style.transform=""});
+  }
+  // button ripple
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".btn");if(!b)return;var r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,i=document.createElement("span");
+    i.className="rip";i.style.cssText="width:"+z+"px;height:"+z+"px;left:"+(e.clientX-r.left-z/2)+"px;top:"+(e.clientY-r.top-z/2)+"px";b.appendChild(i);setTimeout(function(){i.remove()},650)});
+  // confetti on success
+  function confetti(){
+    if(rm)return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";document.body.appendChild(c);
+    var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,col=["#a9dce5","#e9f6f8","#ffffff","#5fb7c8","#0f4c5c"],P=[];
+    for(var k=0;k<140;k++)P.push({x:w/2,y:h*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[k%5]});
+    var t0=performance.now();(function f(t){var a=t-t0;x.clearRect(0,0,w,h);P.forEach(function(p){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-a/2800);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.6);x.restore()});
+      if(a<2800)requestAnimationFrame(f);else c.remove()})(t0);
+  }
+
+  // brand letters
+  var bw=document.querySelector(".brand");
+  if(bw&&bw.firstChild&&bw.firstChild.nodeType===3){var tx=bw.firstChild.textContent.trim(),lw=document.createElement("span");lw.className="lw";lw.setAttribute("aria-label",tx);
+    tx.split("").forEach(function(ch,k){var l=document.createElement("span");l.className="lt";l.setAttribute("aria-hidden","true");l.style.setProperty("--i",k);l.textContent=ch;lw.appendChild(l)});bw.replaceChild(lw,bw.firstChild)}
+  // scroll reveal + count-up for the strip
+  function cnum(el){var to=+el.dataset.to,pre=el.dataset.pre||"",suf=el.dataset.suf||"";if(rm){el.textContent=pre+to+suf;return}
+    var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1200,1);el.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");var b=e.target.querySelector("b[data-to]");if(b)cnum(b);io.unobserve(e.target)}})},{threshold:.4});
+  [].forEach.call(document.querySelectorAll(".rv"),function(el){io.observe(el)});
+  // request-a-call modal
+  var md=document.getElementById("modal"),cf=document.getElementById("callForm"),lastF=null;
+  function openM(){lastF=document.activeElement;md.hidden=false;document.getElementById("mok").hidden=true;cf.hidden=false;setTimeout(function(){cf.elements.name.focus()},50)}
+  function closeM(){md.hidden=true;lastF&&lastF.focus&&lastF.focus()}
+  document.getElementById("callBtn").onclick=openM;document.getElementById("mClose").onclick=closeM;
+  md.addEventListener("click",function(e){if(e.target===md)closeM()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!md.hidden)closeM()});
+  cf.addEventListener("submit",async function(e){
+    e.preventDefault();if(!cf.reportValidity())return;
+    var fd=new FormData(cf);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","click_id","referrer","landing_page","client_timezone"].forEach(function(k){fd.append(k,f.elements[k]?f.elements[k].value:"")});
+    fd.append("submitted_at",new Date().toISOString());
+    var b=document.getElementById("callSend");b.disabled=true;b.textContent="Sending…";
+    try{var r=await fetch(API,{method:"POST",headers:{Accept:"application/json"},body:fd});var j=await r.json();
+      if(r.ok&&j.success){cf.hidden=true;document.getElementById("mok").hidden=false;confetti();window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead",lead_type:"call_request"});setTimeout(function(){if(!md.hidden)closeM()},3500)}
+      else throw new Error(j.message||"failed")}
+    catch(err){alert("Sorry, your details were not sent. Please try again or message us on WhatsApp: +995500190500")}
+    b.disabled=false;b.textContent="Call me back";
+  });
+
+  var skipB=document.getElementById("skipBtn"),leadId=Date.now().toString(36)+Math.random().toString(36).slice(2,6),partialSent=false,API="https://api.web3forms.com/submit";
+  function applyIntent(){
+    var c=f.querySelector("input[name=intent]:checked");intent=c?c.value:"";
+    [].forEach.call(f.querySelectorAll("[data-for]"),function(el){var on=el.dataset.for===intent;if(!el.classList.contains("step"))el.hidden=!on;
+      [].forEach.call(el.querySelectorAll("input,select,textarea"),function(x){x.disabled=!on})});
+    var it=intent||"rent";steps=all.filter(function(x){return !x.dataset.for||x.dataset.for===it});
+  }
+  applyIntent();
+  f.addEventListener("change",function(e){if(e.target.name==="intent"){applyIntent();setTimeout(function(){if(cur===1&&valid())next.click()},380)}});
+  skipB.onclick=function(){sendForm(true)};
+  function sendPartial(){
+    if(partialSent)return;partialSent=true;
+    var fd=new FormData();fd.append("access_key",f.elements.access_key.value);fd.append("from_name",f.elements.from_name.value);fd.append("subject","New lead, contact only - ZZEstate");
+    ["name","lastname","phone","email","authorize_release","lead_id","utm_source","utm_medium","utm_campaign","utm_content","utm_term","click_id","referrer","landing_page","client_timezone"].forEach(function(k){if(f.elements[k])fd.append(k,f.elements[k].value)});
+    fd.append("stage","contact_only");fd.append("submitted_at",new Date().toISOString());
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lead_contact_captured"});
+    fetch(API,{method:"POST",headers:{Accept:"application/json"},body:fd}).catch(function(){partialSent=false});
+  }
+  function fillRange(sel,list,top){list.forEach(function(p){sel.add(new Option("$"+p.toLocaleString("en-US"),p))});if(top)sel.add(new Option(top,"No limit"))}
+  var pmin=document.getElementById("pmin"),pmax=document.getElementById("pmax");
+  fillRange(pmin,[30000,50000,75000,100000,150000,200000,300000,500000,750000]);
+  fillRange(pmax,[50000,75000,100000,150000,200000,300000,500000,750000,1000000],"$1,000,000+");
+  function psum(){var lo=+pmin.value,hi=+pmax.value;pmax.setCustomValidity(lo&&hi&&hi<lo?"Maximum must be at least the minimum":"");
+    document.getElementById("psum").textContent=lo?"$"+lo.toLocaleString("en-US")+" – "+(hi?"$"+hi.toLocaleString("en-US"):(pmax.value?"no upper limit":"…")):""}
+  pmin.onchange=pmax.onchange=psum;
+  f.elements.lead_id.value=leadId;
+
+  async function sendForm(early){
     set("submitted_at",new Date().toISOString());
     sync();
     next.disabled=true;next.textContent="Sending…";
+    var fd=new FormData(f);fd.set("stage",early===true?"finished_early":"complete");fd.set("subject",(intent==="buy"?"New PURCHASE request":"New RENTAL request")+(early===true?" (finished early)":"")+" - ZZEstate");
     try{
-      var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});
+      var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd});
       var j=await r.json();
       if(r.ok&&j.success){
         document.getElementById("panel").hidden=true;
         document.getElementById("thanks").hidden=false;
-        window.scrollTo(0,0);
+        window.scrollTo(0,0);confetti();
         window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"generate_lead"});
       }else throw new Error(j.message||"failed");
     }catch(e){
