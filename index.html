@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rent or buy a home in Tbilisi – ZZEstate</title>
 <meta name="description" content="Tell us your budget, area and must-haves. We search Tbilisi and send you matching apartments for rent.">
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/873/873133.png">
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9129/9129461.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fx:50%;--fy:35%;--ink:#10222b;--teal:#0f4c5c;--teal2:#0a3844;--pom:#0f4c5c;--stone:#eceeeb;--line:#d5dad6;--mute:#5d6f76;--card:#fff}
+:root{--fx:50%;--fy:35%;--ink:#1f2326;--teal:#464c52;--teal2:#24282c;--pom:#464c52;--stone:#eceeeb;--line:#d5dad6;--mute:#6b7075;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Instrument Sans',sans-serif;background:var(--teal2);color:var(--ink);line-height:1.5}
 [hidden]{display:none!important}
@@ -18,12 +18,12 @@ body{margin:0;font-family:'Instrument Sans',sans-serif;background:var(--teal2);c
 .wrap{max-width:660px;margin:0 auto;position:relative}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin-bottom:34px}
 h1{font:700 clamp(26px,6vw,38px)/1.08 'Fraunces',serif;margin:0 0 14px;letter-spacing:-.01em}
-.lead{font-size:15px;max-width:34ch;margin:0 0 18px;color:#d3e3e6}
+.lead{font-size:15px;max-width:34ch;margin:0 0 18px;color:#dcdad5}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .facts span{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:500}
-.facts b{color:#a9dce5}
+.facts b{color:#d3cfc7}
 main{max-width:600px;margin:-70px auto 50px;padding:0 16px;position:relative}
-.panel{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(16,34,43,.14);overflow:hidden}
+.panel{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(18,20,22,.14);overflow:hidden}
 .prog{padding:16px 22px 0}
 .prog p{margin:0 0 8px;font-size:12.5px;color:var(--mute);font-weight:500}
 .bar{height:5px;border-radius:9px;background:#e4e8e5;overflow:hidden}
@@ -36,7 +36,7 @@ legend small,.fld small{font-weight:400;color:var(--mute)}
 .hint{margin:-4px 0 8px;font-size:12px;color:var(--mute)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .in{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#f9faf9;color:var(--ink);transition:.15s}
-.in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,76,92,.16);background:#fff}
+.in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(70,76,82,.16);background:#fff}
 textarea.in{min-height:76px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:7px}
 .opt{position:relative;cursor:pointer}
@@ -44,18 +44,18 @@ textarea.in{min-height:76px;resize:vertical}
 .opt span{display:block;padding:7px 12px;border:1.5px solid var(--line);border-radius:9px;background:#f9faf9;font-size:13px;transition:.15s}
 .opt:hover span{border-color:var(--teal)}
 .opt input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
-.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(15,76,92,.3)}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(70,76,82,.3)}
 .chk{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:12.5px}
 .chk input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--pom)}
 .req{color:var(--pom)}
 .nav{display:flex;gap:10px;padding:14px 22px 18px}
 .btn{font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border:0;border-radius:10px;cursor:pointer;transition:.15s}
 .btn.next{flex:1;background:var(--pom);color:#fff}
-.btn.next:hover{background:#0a3844}
+.btn.next:hover{background:#24282c}
 .btn.back{background:#e6ebe8;color:var(--ink)}
 .btn:disabled{opacity:.6;cursor:wait}
 .safe{padding:0 22px 16px;margin:-6px 0 0;font-size:11.5px;color:var(--mute)}
-#thanks{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(16,34,43,.14);padding:24px 22px;font-size:14px}
+#thanks{background:var(--card);border-radius:16px;box-shadow:0 18px 44px rgba(18,20,22,.14);padding:24px 22px;font-size:14px}
 #thanks h2{font:700 23px/1.2 'Fraunces',serif;color:var(--teal);margin:0 0 10px}
 #thanks ol{padding-left:20px;margin:14px 0 22px}
 #thanks li{margin:6px 0}
@@ -69,10 +69,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:0 16px 34px}
 @media(max-width:520px){.hero{padding:22px 16px 88px}.brand{margin-bottom:18px}h1{font-size:27px}.lead{font-size:14px;margin-bottom:14px}.facts span{font-size:12px}.in{font-size:16px}}
 
 body::before{content:"";position:fixed;inset:-24px;z-index:-1;pointer-events:none;
- background-image:linear-gradient(rgba(10,56,68,.4),rgba(10,56,68,.5)),url(hero.jpg),url("https://southcoastimprovement.com/wp-content/uploads/2025/03/8254661.jpg"),url("https://tbilisifreewalkingtours.com/wp-content/uploads/2015/09/cover-5.jpg"),url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg?width=1920");
+ background-image:linear-gradient(rgba(36,40,44,.4),rgba(36,40,44,.5)),url(hero.jpg),url("https://southcoastimprovement.com/wp-content/uploads/2025/03/8254661.jpg"),url("https://tbilisifreewalkingtours.com/wp-content/uploads/2015/09/cover-5.jpg"),url("https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg?width=1920");
  background-size:auto,cover,cover,cover,cover;background-position:center,var(--fx) var(--fy),var(--fx) var(--fy),var(--fx) var(--fy),center 55%;
  filter:blur(5px) brightness(.75)}
-footer,footer a{color:#e3edf0}
+footer,footer a{color:#e6e4df}
 
 .brand{justify-content:center;margin-bottom:16px}
 .frame{max-width:540px;margin:0 auto;padding:0 4px;text-align:center}
@@ -86,37 +86,37 @@ footer,footer a{color:#e3edf0}
 @media(max-width:520px){.brand .tag{border-left:0;padding-left:0;flex-basis:100%;text-align:center}}
 
 /* frosted dark-glass form panel */
-.panel,#thanks{background:rgba(10,56,68,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 44px rgba(0,0,0,.3);color:#fff}
+.panel,#thanks{background:rgba(36,40,44,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 44px rgba(0,0,0,.3);color:#fff}
 .prog p{color:rgba(255,255,255,.75)}
 .bar{background:rgba(255,255,255,.2)}
-.bar i{background:#a9dce5}
+.bar i{background:#d3cfc7}
 .step h2,#thanks h2{color:#fff}
 legend,.fld>label{color:#fff}
 legend small,.fld small,.hint{color:rgba(255,255,255,.7)}
 .in{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#fff;color-scheme:dark}
 .in::placeholder{color:rgba(255,255,255,.6)}
-.in:focus{background:rgba(255,255,255,.16);border-color:#a9dce5;box-shadow:0 0 0 3px rgba(169,220,229,.25)}
-select.in option{color:#10222b;background:#fff}
+.in:focus{background:rgba(255,255,255,.16);border-color:#d3cfc7;box-shadow:0 0 0 3px rgba(211,207,199,.25)}
+select.in option{color:#1f2326;background:#fff}
 .opt span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26);color:#fff}
-.opt:hover span{border-color:#a9dce5;background:rgba(255,255,255,.14)}
-.opt input:checked+span{background:#e9f6f8;border-color:#e9f6f8;color:#0a3844;font-weight:600}
-.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(169,220,229,.45)}
+.opt:hover span{border-color:#d3cfc7;background:rgba(255,255,255,.14)}
+.opt input:checked+span{background:#eeede9;border-color:#eeede9;color:#24282c;font-weight:600}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(211,207,199,.45)}
 .chk{color:rgba(255,255,255,.9)}
-.chk input{accent-color:#a9dce5}
-.req{color:#a9dce5}
-.btn.next{background:#e9f6f8;color:#0a3844}
+.chk input{accent-color:#d3cfc7}
+.req{color:#d3cfc7}
+.btn.next{background:#eeede9;color:#24282c}
 .btn.next:hover{background:#fff}
 .btn.back{background:rgba(255,255,255,.14);color:#fff}
 .btn.back:hover{background:rgba(255,255,255,.22)}
 .safe{color:rgba(255,255,255,.65)}
 #thanks p{color:rgba(255,255,255,.78)}
-#thanks .wa{background:#e9f6f8;color:#0a3844}
+#thanks .wa{background:#eeede9;color:#24282c}
 
 /* solid panel + motion */
-.panel,#thanks{background:#0b3f4d;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.14)}
+.panel,#thanks{background:#2e3338;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.14)}
 .panel{position:relative}
-.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(169,220,229,.13),transparent 65%)}
-.bsum{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:#a9dce5}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(211,207,199,.13),transparent 65%)}
+.bsum{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:#d3cfc7}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity 1.4s;filter:blur(2px) brightness(.55) saturate(.95);pointer-events:none}
 .bgv.on{opacity:1}
 body::before{animation:kb 45s ease-in-out infinite alternate;will-change:transform}
@@ -140,29 +140,29 @@ body::before{animation:kb 45s ease-in-out infinite alternate;will-change:transfo
 .btn:active{transform:scale(.97)}
 .ok{width:54px;height:54px;display:block;margin:0 0 12px}
 .ok circle,.ok path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .1s ease forwards}
-.ok circle{stroke:#a9dce5;stroke-width:2.5}.ok path{stroke:#e9f6f8;stroke-width:3.5;animation-delay:.6s}
+.ok circle{stroke:#d3cfc7;stroke-width:2.5}.ok path{stroke:#eeede9;stroke-width:3.5;animation-delay:.6s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* extra dynamics */
-.rot{display:inline-block;color:#a9dce5;font-style:italic}
+.rot{display:inline-block;color:#d3cfc7;font-style:italic}
 .rot.sw{animation:sw .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes sw{from{opacity:0;transform:translateY(55%) rotateX(60deg)}to{opacity:1;transform:none}}
-.orbs i{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(40px);opacity:.38;background:radial-gradient(circle,#5fb7c8,transparent 68%)}
+.orbs i{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(40px);opacity:.38;background:radial-gradient(circle,#8c9197,transparent 68%)}
 .orbs i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-10vmax;animation:dr1 22s ease-in-out infinite alternate}
 .orbs i:nth-child(2){width:38vmax;height:38vmax;right:-12vmax;top:28vh;animation:dr2 28s ease-in-out infinite alternate;opacity:.3}
 .orbs i:nth-child(3){width:34vmax;height:34vmax;left:20vw;bottom:-18vmax;animation:dr1 26s ease-in-out infinite alternate-reverse;opacity:.28}
 @keyframes dr1{to{transform:translate(12vw,9vh) scale(1.2)}}
 @keyframes dr2{to{transform:translate(-14vw,-10vh) scale(1.15)}}
-.cglow{position:fixed;left:0;top:0;width:440px;height:440px;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(169,220,229,.28),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
+.cglow{position:fixed;left:0;top:0;width:440px;height:440px;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(211,207,199,.28),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
 @media(pointer:coarse){.cglow{display:none}}
 .hero .wrap{transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-6px));transition:transform .25s ease-out}
 .panel{animation:up .8s .5s backwards;transition:transform .2s ease-out}
 .btn{position:relative;overflow:hidden}
 .btn.next{transform:translate(var(--tx,0px),var(--ty,0px));animation:ring 2.4s 1.5s infinite}
 .btn.next:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 2px))}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(233,246,248,.5)}70%,100%{box-shadow:0 0 0 16px rgba(233,246,248,0)}}
-.rip{position:absolute;border-radius:50%;background:rgba(10,56,68,.28);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(238,237,233,.5)}70%,100%{box-shadow:0 0 0 16px rgba(238,237,233,0)}}
+.rip{position:absolute;border-radius:50%;background:rgba(36,40,44,.28);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
 .btn.back .rip{background:rgba(255,255,255,.3)}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 .step>*{animation:up .5s both}
@@ -174,7 +174,7 @@ body::before{animation:kb 45s ease-in-out infinite alternate;will-change:transfo
 @keyframes lt{from{opacity:0;transform:translateY(.7em) rotate(8deg);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;text-align:center}
 .wy{padding:14px 8px;border-top:1px solid rgba(255,255,255,.3)}
-.wy b{display:block;font:700 30px/1.1 'Fraunces',serif;color:#e9f6f8}
+.wy b{display:block;font:700 30px/1.1 'Fraunces',serif;color:#eeede9}
 .wy span{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.72)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -182,23 +182,23 @@ body::before{animation:kb 45s ease-in-out infinite alternate;will-change:transfo
 .fab{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:50}
 .fab>*{font:600 13px 'Instrument Sans',sans-serif;padding:11px 18px;border-radius:99px;border:1px solid transparent;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.38);transition:transform .15s,background .2s}
 .fab>*:hover{transform:translateY(-2px)}
-.callbtn{background:#e9f6f8;color:#0a3844}
-.wabtn{background:#0f4c5c;color:#fff;border-color:rgba(255,255,255,.4)!important}
+.callbtn{background:#eeede9;color:#24282c}
+.wabtn{background:#464c52;color:#fff;border-color:rgba(255,255,255,.4)!important}
 footer{padding-bottom:84px}
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(5,25,31,.72);animation:fadeIn .25s}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(14,16,18,.72);animation:fadeIn .25s}
 @keyframes fadeIn{from{opacity:0}}
-.mbox{position:relative;width:min(380px,100%);background:#0b3f4d;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:up .35s both}
+.mbox{position:relative;width:min(380px,100%);background:#2e3338;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:up .35s both}
 .mbox h3{font:700 21px 'Fraunces',serif;margin:0 0 6px}
 .mbox p{font-size:13px;color:rgba(255,255,255,.75);margin:0 0 14px}
 .mbox .in{margin-bottom:10px}.mbox .chk{margin-bottom:14px}
 .mx{position:absolute;right:10px;top:6px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
-.btn.go{width:100%;background:#e9f6f8;color:#0a3844}.btn.go:hover{background:#fff}
+.btn.go{width:100%;background:#eeede9;color:#24282c}.btn.go:hover{background:#fff}
 .mok{font-size:15px!important;color:#fff!important;margin:6px 0 0!important}
 @media(max-width:520px){.fab{left:12px;right:12px;bottom:12px}.fab>*{flex:1;text-align:center}.brand .lw{font-size:21px}.wy b{font-size:25px}}
 
 .wy strong{display:block;margin-top:4px;font-size:14px;color:#fff}
 .wy span{font-size:12.5px}
-.wy b{font-size:26px;color:#a9dce5}
+.wy b{font-size:26px;color:#d3cfc7}
 
 .sub{margin:-6px 0 0;font-size:13px;color:rgba(255,255,255,.72)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -208,23 +208,35 @@ footer{padding-bottom:84px}
 .goal span{display:block;padding:26px 12px;text-align:center;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.08);transition:.2s}
 .goal b{display:block;font:700 19px 'Fraunces',serif}
 .goal small{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.7)}
-.goal:hover span{border-color:#a9dce5;transform:translateY(-3px);background:rgba(255,255,255,.14)}
-.goal input:checked+span{background:#e9f6f8;border-color:#e9f6f8;color:#0a3844}
-.goal input:checked+span small{color:#35606b}
-.goal input:focus-visible+span{box-shadow:0 0 0 3px rgba(169,220,229,.45)}
+.goal:hover span{border-color:#d3cfc7;transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.goal input:checked+span{background:#eeede9;border-color:#eeede9;color:#24282c}
+.goal input:checked+span small{color:#6a6f74}
+.goal input:focus-visible+span{box-shadow:0 0 0 3px rgba(211,207,199,.45)}
 .skip{display:block;margin:-4px auto 12px;background:none;border:0;color:rgba(255,255,255,.75);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .skip:hover{color:#fff}
 
 .why{grid-template-columns:1fr;gap:12px;text-align:left}
-.wy{padding:18px 16px;border:1px solid rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(10,56,68,.55)}
-.wy .wi{width:26px;height:26px;margin-bottom:10px;fill:none;stroke:#a9dce5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wy{padding:18px 16px;border:1px solid rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(36,40,44,.55)}
+.wy .wi{width:26px;height:26px;margin-bottom:10px;fill:none;stroke:#d3cfc7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .wy strong{margin:0 0 6px;font:700 16px/1.25 'Fraunces',serif}
 .wy span{margin-top:0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.76)}
 
 .why{display:flex;align-items:stretch;gap:14px;max-width:980px;margin:36px auto 6px;padding:0 16px}
 .wy{flex:1 1 0;min-width:0}
-@media(max-width:700px){.why{overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
- .wy{flex:0 0 80%;scroll-snap-align:center}}
+.wy i{font-style:normal}.sd{display:none}
+@media(max-width:700px){.why{gap:8px;padding:0 12px;margin-top:26px}.wy{padding:12px 9px}.wy .wi{width:22px;height:22px;margin-bottom:8px}.wy strong{font-size:13px}.wy span{font-size:11px;line-height:1.45}.ld{display:none}.sd{display:inline}}
+
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:96px 48px,96px 96px}
+
+#rotv{margin-right:.2em;padding-right:.06em}
+.facts span{border-radius:2px;padding:7px 14px;border:1px solid rgba(255,255,255,.3);background:rgba(36,40,44,.45);letter-spacing:.02em}
+.why{max-width:600px;margin-top:20px;gap:10px}
+.wy{padding:11px 11px;border-radius:6px}
+.wy .wi{width:20px;height:20px;margin-bottom:6px}
+.wy strong{font-size:13.5px;margin-bottom:4px}
+.wy span{font-size:11.5px;line-height:1.45}
+.ld{display:none}.sd{display:inline}
 </style>
 </head>
 <body>
@@ -233,9 +245,9 @@ footer{padding-bottom:84px}
 <header class="hero"><div class="wrap">
   <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
   <div class="frame">
-    <h1>Find your <span class="rot" id="rot">cozy</span> home in Tbilisi.</h1>
+    <h1><span class="rot" id="rotv">Rent</span> your cozy home in Tbilisi.</h1>
     <p class="lead">Rent or buy: tell us what you need and we search the city for matches.</p>
-    <div class="facts"><span><b>Rent</b> or <b>buy</b></span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
+    <div class="facts"><span>We help you find your <b class="rot" id="rotw">home</b> for free</span><span>Profitable investments</span></div>
   </div>
 </div></header>
 
@@ -275,7 +287,7 @@ footer{padding-bottom:84px}
 
   <section class="step" data-title="Location" hidden>
     <h2>Where in Tbilisi?</h2>
-    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Vake"/><span>Vake</span></label><label class="opt"><input class="mc" type="checkbox" value="Saburtalo"/><span>Saburtalo</span></label><label class="opt"><input class="mc" type="checkbox" value="Vera"/><span>Vera</span></label><label class="opt"><input class="mc" type="checkbox" value="Sololaki / Old Tbilisi"/><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input class="mc" type="checkbox" value="Mtatsminda"/><span>Mtatsminda</span></label><label class="opt"><input class="mc" type="checkbox" value="Chugureti"/><span>Chugureti</span></label><label class="opt"><input class="mc" type="checkbox" value="Avlabari"/><span>Avlabari</span></label><label class="opt"><input class="mc" type="checkbox" value="Didube"/><span>Didube</span></label><label class="opt"><input class="mc" type="checkbox" value="Isani"/><span>Isani</span></label><label class="opt"><input class="mc" type="checkbox" value="Gldani"/><span>Gldani</span></label><label class="opt"><input class="mc" type="checkbox" value="Nadzaladevi"/><span>Nadzaladevi</span></label><label class="opt"><input class="mc" type="checkbox" value="Digomi"/><span>Digomi</span></label><label class="opt"><input class="mc" type="checkbox" value="Varketili"/><span>Varketili</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Open to suggestions"/><span>Open to suggestions</span></label></div><input name="district" type="hidden"/></fieldset><fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Up to 40 m²"/><span>Up to 40 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="40–60 m²"/><span>40–60 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="60–80 m²"/><span>60–80 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="80–100 m²"/><span>80–100 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="100+ m²"/><span>100+ m²</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Any"/><span>Any</span></label></div><input name="size" type="hidden"/></fieldset>
+    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Vake"/><span>Vake</span></label><label class="opt"><input class="mc" type="checkbox" value="Saburtalo"/><span>Saburtalo</span></label><label class="opt"><input class="mc" type="checkbox" value="Vera"/><span>Vera</span></label><label class="opt"><input class="mc" type="checkbox" value="Sololaki / Old Tbilisi"/><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input class="mc" type="checkbox" value="Mtatsminda"/><span>Mtatsminda</span></label><label class="opt"><input class="mc" type="checkbox" value="Chugureti"/><span>Chugureti</span></label><label class="opt"><input class="mc" type="checkbox" value="Avlabari"/><span>Avlabari</span></label><label class="opt"><input class="mc" type="checkbox" value="Didube"/><span>Didube</span></label><label class="opt"><input class="mc" type="checkbox" value="Isani"/><span>Isani</span></label><label class="opt"><input class="mc" type="checkbox" value="Gldani"/><span>Gldani</span></label><label class="opt"><input class="mc" type="checkbox" value="Nadzaladevi"/><span>Nadzaladevi</span></label><label class="opt"><input class="mc" type="checkbox" value="Digomi"/><span>Digomi</span></label><label class="opt"><input class="mc" type="checkbox" value="Varketili"/><span>Varketili</span></label><label class="opt"><input type="checkbox" class="mc" value="Outside Tbilisi"><span>Outside Tbilisi</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Open to suggestions"/><span>Open to suggestions</span></label></div><input name="district" type="hidden"/></fieldset><fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Up to 40 m²"/><span>Up to 40 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="40–60 m²"/><span>40–60 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="60–80 m²"/><span>60–80 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="80–100 m²"/><span>80–100 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="100+ m²"/><span>100+ m²</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Any"/><span>Any</span></label></div><input name="size" type="hidden"/></fieldset>
   </section>
 
   <section class="step" data-title="Preferences" hidden>
@@ -352,9 +364,9 @@ footer{padding-bottom:84px}
 
 </main>
 <section class="why" id="why">
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span>Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</span></div>
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span>Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</span></div>
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span>We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span><i class="ld">Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</i><i class="sd">We research homes that truly match your needs.</i></span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span><i class="ld">Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</i><i class="sd">Photos or a video tour first, viewings on arrival.</i></span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span><i class="ld">We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</i><i class="sd">WhatsApp, Telegram, Viber, Signal or e-mail.</i></span></div>
 </section>
 <div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -441,8 +453,9 @@ footer{padding-bottom:84px}
 
   var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches,root=document.documentElement;
   // rotating word in headline
-  var rw=["cozy","sunny","modern","quiet","perfect"],ri=0,rot=document.getElementById("rot");
-  if(!rm)setInterval(function(){ri=(ri+1)%rw.length;rot.textContent=rw[ri];rot.classList.remove("sw");void rot.offsetWidth;rot.classList.add("sw")},2300);
+  var rv=["Rent","Buy"],rn=["home","apartment"],ri=0,rotv=document.getElementById("rotv"),rotw=document.getElementById("rotw");
+  function swap(el,t){el.textContent=t;el.classList.remove("sw");void el.offsetWidth;el.classList.add("sw")}
+  if(!rm)setInterval(function(){ri++;swap(rotv,rv[ri%2]);swap(rotw,rn[ri%2])},2300);
   // pointer effects: page glow, parallax, magnetic button, panel tilt
   var cg=document.getElementById("cglow");
   if(fine&&!rm){
@@ -462,7 +475,7 @@ footer{padding-bottom:84px}
   // confetti on success
   function confetti(){
     if(rm)return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";document.body.appendChild(c);
-    var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,col=["#a9dce5","#e9f6f8","#ffffff","#5fb7c8","#0f4c5c"],P=[];
+    var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,col=["#d3cfc7","#eeede9","#ffffff","#8c9197","#464c52"],P=[];
     for(var k=0;k<140;k++)P.push({x:w/2,y:h*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[k%5]});
     var t0=performance.now();(function f(t){var a=t-t0;x.clearRect(0,0,w,h);P.forEach(function(p){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-a/2800);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.6);x.restore()});
       if(a<2800)requestAnimationFrame(f);else c.remove()})(t0);
