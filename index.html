@@ -214,6 +214,12 @@ footer{padding-bottom:84px}
 .goal input:focus-visible+span{box-shadow:0 0 0 3px rgba(169,220,229,.45)}
 .skip{display:block;margin:-4px auto 12px;background:none;border:0;color:rgba(255,255,255,.75);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .skip:hover{color:#fff}
+
+.why{grid-template-columns:1fr;gap:12px;text-align:left}
+.wy{padding:18px 16px;border:1px solid rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(10,56,68,.55)}
+.wy .wi{width:26px;height:26px;margin-bottom:10px;fill:none;stroke:#a9dce5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wy strong{margin:0 0 6px;font:700 16px/1.25 'Fraunces',serif}
+.wy span{margin-top:0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.76)}
 </style>
 </head>
 <body>
@@ -224,7 +230,7 @@ footer{padding-bottom:84px}
   <div class="frame">
     <h1>Find your <span class="rot" id="rot">cozy</span> home in Tbilisi.</h1>
     <p class="lead">Rent or buy: tell us what you need and we search the city for matches.</p>
-    <div class="facts"><span>Rentals from <b>$<span id="cnt">500</span></b> / month</span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
+    <div class="facts"><span><b>Rent</b> or <b>buy</b></span><span>All Tbilisi districts</span><span>Reply 09:00–22:00</span></div>
   </div>
 </div></header>
 
@@ -269,7 +275,7 @@ footer{padding-bottom:84px}
 
   <section class="step" data-title="Preferences" hidden>
     <h2>What matters to you?</h2>
-    <fieldset data-multi="property_type"><legend>Property type <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Apartment"><span>Apartment</span></label><label class="opt"><input type="checkbox" class="mc" value="House / villa"><span>House / villa</span></label><label class="opt"><input type="checkbox" class="mc" value="Townhouse"><span>Townhouse</span></label></div><input type="hidden" name="property_type"></fieldset><fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Low (1–4)"/><span>Low (1–4)</span></label><label class="opt"><input class="mc" type="checkbox" value="Middle (5–9)"/><span>Middle (5–9)</span></label><label class="opt"><input class="mc" type="checkbox" value="High (10+)"/><span>High (10+)</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="No preference"/><span>No preference</span></label></div><input name="floor" type="hidden"/></fieldset><fieldset data-multi="must_haves" data-optional="1"><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Furnished"/><span>Furnished</span></label><label class="opt"><input class="mc" type="checkbox" value="Balcony"/><span>Balcony</span></label><label class="opt"><input class="mc" type="checkbox" value="Parking"/><span>Parking</span></label><label class="opt"><input class="mc" type="checkbox" value="Air conditioning"/><span>Air conditioning</span></label><label class="opt"><input class="mc" type="checkbox" value="Elevator"/><span>Elevator</span></label><label class="opt"><input class="mc" type="checkbox" value="Pet-friendly"/><span>Pet-friendly</span></label><label class="opt"><input class="mc" type="checkbox" value="Near metro"/><span>Near metro</span></label><label class="opt"><input class="mc" type="checkbox" value="Fast internet for work"/><span>Fast internet for work</span></label></div><input name="must_haves" type="hidden"/></fieldset>
+    <fieldset data-multi="property_type"><legend>Property type <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Apartment"><span>Apartment</span></label><label class="opt"><input type="checkbox" class="mc" value="House / villa"><span>House / villa</span></label><label class="opt"><input type="checkbox" class="mc" value="Townhouse"><span>Townhouse</span></label></div><input type="hidden" name="property_type"></fieldset><fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Low (1–4)"/><span>Low (1–4)</span></label><label class="opt"><input class="mc" type="checkbox" value="Middle (5–9)"/><span>Middle (5–9)</span></label><label class="opt"><input class="mc" type="checkbox" value="High (10+)"/><span>High (10+)</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="No preference"/><span>No preference</span></label></div><input name="floor" type="hidden"/></fieldset><fieldset data-for="rent" data-multi="must_haves" data-optional="1"><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Furnished"/><span>Furnished</span></label><label class="opt"><input class="mc" type="checkbox" value="Balcony"/><span>Balcony</span></label><label class="opt"><input class="mc" type="checkbox" value="Parking"/><span>Parking</span></label><label class="opt"><input class="mc" type="checkbox" value="Air conditioning"/><span>Air conditioning</span></label><label class="opt"><input class="mc" type="checkbox" value="Elevator"/><span>Elevator</span></label><label class="opt"><input class="mc" type="checkbox" value="Pet-friendly"/><span>Pet-friendly</span></label><label class="opt"><input class="mc" type="checkbox" value="Near metro"/><span>Near metro</span></label><label class="opt"><input class="mc" type="checkbox" value="Fast internet for work"/><span>Fast internet for work</span></label></div><input name="must_haves" type="hidden"/></fieldset><fieldset data-for="buy" hidden data-multi="must_haves" data-optional=1><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Newly built"><span>Newly built</span></label><label class="opt"><input type="checkbox" class="mc" value="Fully renovated"><span>Fully renovated</span></label><label class="opt"><input type="checkbox" class="mc" value="Furnished"><span>Furnished</span></label><label class="opt"><input type="checkbox" class="mc" value="Balcony or terrace"><span>Balcony or terrace</span></label><label class="opt"><input type="checkbox" class="mc" value="Parking"><span>Parking</span></label><label class="opt"><input type="checkbox" class="mc" value="Elevator"><span>Elevator</span></label><label class="opt"><input type="checkbox" class="mc" value="Air conditioning"><span>Air conditioning</span></label><label class="opt"><input type="checkbox" class="mc" value="Garden or yard"><span>Garden or yard</span></label><label class="opt"><input type="checkbox" class="mc" value="Swimming pool"><span>Swimming pool</span></label><label class="opt"><input type="checkbox" class="mc" value="Gated complex"><span>Gated complex</span></label><label class="opt"><input type="checkbox" class="mc" value="City view"><span>City view</span></label><label class="opt"><input type="checkbox" class="mc" value="Near metro"><span>Near metro</span></label><label class="opt"><input type="checkbox" class="mc" value="Rental income potential"><span>Rental income potential</span></label></div><input type="hidden" name="must_haves"></fieldset>
   </section>
 
   <section class="step" data-title="Lease" data-for="rent" hidden>
@@ -339,9 +345,9 @@ footer{padding-bottom:84px}
   <p>📍 Vakhtang Ninua Str. N3</p>
 </div>
 <section class="why" id="why">
-  <div class="wy rv"><b>01</b><strong>Tell us what you need</strong><span>Rent or buy, budget, area and must-haves.</span></div>
-  <div class="wy rv"><b>02</b><strong>We search Tbilisi</strong><span>We look for homes that fit your request.</span></div>
-  <div class="wy rv"><b>03</b><strong>Get your shortlist</strong><span>Photos or a video tour, then viewings and the contract.</span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span>Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span>Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</span></div>
+  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span>We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</span></div>
 </section>
 </main>
 <div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -431,9 +437,6 @@ footer{padding-bottom:84px}
   // rotating word in headline
   var rw=["cozy","sunny","modern","quiet","perfect"],ri=0,rot=document.getElementById("rot");
   if(!rm)setInterval(function(){ri=(ri+1)%rw.length;rot.textContent=rw[ri];rot.classList.remove("sw");void rot.offsetWidth;rot.classList.add("sw")},2300);
-  // count-up price
-  var cnt=document.getElementById("cnt");
-  if(!rm){cnt.textContent="0";setTimeout(function(){var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1300,1);cnt.textContent=Math.round(500*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)},700)}
   // pointer effects: page glow, parallax, magnetic button, panel tilt
   var cg=document.getElementById("cglow");
   if(fine&&!rm){
@@ -507,8 +510,8 @@ footer{padding-bottom:84px}
   }
   function fillRange(sel,list,top){list.forEach(function(p){sel.add(new Option("$"+p.toLocaleString("en-US"),p))});if(top)sel.add(new Option(top,"No limit"))}
   var pmin=document.getElementById("pmin"),pmax=document.getElementById("pmax");
-  fillRange(pmin,[30000,50000,75000,100000,150000,200000,300000,500000,750000]);
-  fillRange(pmax,[50000,75000,100000,150000,200000,300000,500000,750000,1000000],"$1,000,000+");
+  fillRange(pmin,[50000,75000,100000,150000,200000,300000,500000,750000]);
+  fillRange(pmax,[75000,100000,150000,200000,300000,500000,750000,1000000],"$1,000,000+");
   function psum(){var lo=+pmin.value,hi=+pmax.value;pmax.setCustomValidity(lo&&hi&&hi<lo?"Maximum must be at least the minimum":"");
     document.getElementById("psum").textContent=lo?"$"+lo.toLocaleString("en-US")+" – "+(hi?"$"+hi.toLocaleString("en-US"):(pmax.value?"no upper limit":"…")):""}
   pmin.onchange=pmax.onchange=psum;
