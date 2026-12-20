@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24282c">
 <title>Rent or buy a home in Tbilisi – ZZEstate</title>
 <meta name="description" content="Rent or buy in Tbilisi. Tell us your budget, district and must-haves, and we send you a shortlist of matching homes with photos or a video tour.">
 <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9129/9129461.png">
@@ -279,11 +280,50 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq summary:focus-visible{outline:2px solid rgba(211,207,199,.7);outline-offset:3px;border-radius:4px}
 .faq details p{margin:0 0 16px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8);max-width:52ch}
+
+/* mobile-first tuning */
+html{-webkit-text-size-adjust:100%}
+.panel{scroll-margin-top:10px}
+.fab{transition:opacity .2s,transform .2s;padding-bottom:env(safe-area-inset-bottom,0px)}
+.fab.off{opacity:0;transform:translateY(14px);pointer-events:none}
+@media(max-width:700px),(pointer:coarse){
+  .orbs,.cglow,.bgv{display:none}
+  body::before{animation:none;filter:none;inset:0;will-change:auto}
+  body::after{background-color:rgba(20,23,26,.38)}
+  .panel::after{display:none}
+}
+@media(max-width:520px){
+  .hero{padding:16px 16px 84px}
+  .brand{margin-bottom:20px}
+  .brand .lw{font-size:20px}
+  .brand .tag{font-size:11.5px}
+  .sky{display:none}
+  .intro h1{font-size:clamp(29px,8.6vw,34px);line-height:1.05;margin-bottom:12px}
+  .intro .lead{max-width:none;font-size:14.5px;line-height:1.5;margin-bottom:14px}
+  .perks{font-size:12px;gap:6px 14px}
+  .perks svg{width:14px;height:14px}
+  main{margin-top:-56px;margin-bottom:30px;padding:0 12px}
+  .step h2{font-size:20px}
+  .opts{gap:8px}
+  .opt span{padding:11px 14px;font-size:14px;min-height:44px;display:flex;align-items:center}
+  .in{padding:13px 12px;min-height:48px}
+  textarea.in{min-height:96px}
+  .chk{font-size:13px;gap:10px}
+  .chk input{width:20px;height:20px;margin-top:0}
+  .btn{padding:14px 18px;font-size:16px;min-height:48px}
+  .skip{padding:10px;font-size:13px}
+  .goal span{padding:22px 10px}
+  .more{margin-top:36px;padding:0 14px}
+  .dc{padding:13px 12px;min-height:44px}
+  .faq summary{padding:18px 30px 18px 0}
+  .fab>*{padding:13px 16px;font-size:14px}
+  footer{padding-bottom:92px}
+}
 </style>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="cglow" id="cglow" aria-hidden="true"></div>
-<video class="bgv" id="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video>
+<video class="bgv" id="bgv" autoplay muted loop playsinline preload="none" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video>
 <header class="hero"><div class="wrap">
   <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
   <div class="intro">
@@ -419,12 +459,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </div>
 
 </main>
-<section class="why" id="why">
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span><i class="ld">Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</i><i class="sd">We research homes that truly match your needs.</i></span></div>
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span><i class="ld">Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</i><i class="sd">Photos or a video tour first, viewings on arrival.</i></span></div>
-  <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span><i class="ld">We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</i><i class="sd">WhatsApp, Telegram, Viber, Signal or e-mail.</i></span></div>
-</section>
-
 <section class="more area" id="areas" aria-labelledby="areasT">
   <h2 id="areasT">Not sure which district?</h2>
   <p>Tap the ones that sound like you and we add them to your request.</p>
@@ -526,7 +560,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   var pn=document.getElementById("panel");
   pn.addEventListener("pointermove",function(e){var r=pn.getBoundingClientRect();pn.style.setProperty("--mx",(e.clientX-r.left)+"px");pn.style.setProperty("--my",(e.clientY-r.top)+"px")});
   var v=document.getElementById("bgv");
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.remove()}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(max-width:700px),(pointer:coarse)").matches||(navigator.connection&&navigator.connection.saveData)){v.remove()}
   else{v.addEventListener("playing",function(){v.classList.add("on")});v.play&&v.play().catch(function(){})}
   var d=new Date();document.getElementById("arrival").min=d.toISOString().slice(0,10);
 
@@ -647,6 +681,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   dcs.forEach(function(b){b.onclick=function(){var x=dbox(b.dataset.d);if(!x)return;x.checked=!x.checked;x.dispatchEvent(new Event("change",{bubbles:true}))}});
   f.addEventListener("change",refreshD);
   refreshD();
+  // floating call buttons: hide while the Continue button is on screen or a field is focused
+  var fab=document.querySelector(".fab"),navEl=f.querySelector(".nav"),navVis=false,typing=false;
+  function fabUpd(){fab.classList.toggle("off",navVis||typing)}
+  if("IntersectionObserver" in window&&navEl){new IntersectionObserver(function(es){navVis=es[0].isIntersecting;fabUpd()}).observe(navEl)}
+  document.addEventListener("focusin",function(e){var t=e.target;typing=/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&t.type!=="radio"&&t.type!=="checkbox";fabUpd()});
+  document.addEventListener("focusout",function(){typing=false;fabUpd()});
+  // Enter / Go key on the phone keyboard moves to the next step
+  f.addEventListener("keydown",function(e){var t=e.target;if(e.key==="Enter"&&t.tagName==="INPUT"&&t.type!=="checkbox"&&t.type!=="radio"){e.preventDefault();next.click()}});
 })();
 </script>
 </body>
