@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rent or buy a home in Tbilisi – ZZEstate</title>
-<meta name="description" content="Tell us your budget, area and must-haves. We search Tbilisi and send you matching apartments for rent.">
+<meta name="description" content="Rent or buy in Tbilisi. Tell us your budget, district and must-haves, and we send you a shortlist of matching homes with photos or a video tour.">
 <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9129/9129461.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,6 +237,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .wy strong{font-size:13.5px;margin-bottom:4px}
 .wy span{font-size:11.5px;line-height:1.45}
 .ld{display:none}.sd{display:inline}
+
+/* hero v2: left-aligned editorial intro, line-drawn Tbilisi skyline */
+.hero{padding:34px 20px 150px}
+.brand{justify-content:flex-start;margin-bottom:56px}
+.brand .tag{border-left-color:rgba(255,255,255,.3)}
+.intro{max-width:568px;margin:0 auto;text-align:left}
+.intro h1{font:500 clamp(36px,7.6vw,56px)/1.02 'Fraunces',serif;font-variation-settings:"opsz" 144;letter-spacing:-.024em;margin:0 0 20px;text-wrap:balance}
+.intro h1 span{display:block}
+.intro .lead{max-width:46ch;font-size:16px;line-height:1.6;color:#e2e0db;margin:0 0 26px}
+.perks{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;padding:0;list-style:none;font-size:13.5px;font-weight:500;color:#eeede9;animation:up .8s .5s both}
+.perks li{display:flex;align-items:center;gap:8px}
+.perks svg{width:16px;height:16px;flex:none;fill:none;stroke:#d3cfc7;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:112px;pointer-events:none;fill:none;stroke:rgba(238,237,233,.34);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.sky *{vector-effect:non-scaling-stroke}
+@media(max-width:520px){.hero{padding:22px 16px 128px}.brand{margin-bottom:34px}.brand .tag{flex-basis:100%;text-align:left;border-left:0;padding-left:0}.intro .lead{font-size:15px}.perks{font-size:13px;gap:8px 18px}}
+
+/* extra sections */
+.more{max-width:600px;margin:56px auto 0;padding:0 16px}
+.more h2{font:500 clamp(26px,5.6vw,34px)/1.1 'Fraunces',serif;letter-spacing:-.015em;margin:0 0 10px;color:#fff}
+.more>p{margin:0 0 22px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.78);max-width:48ch}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.dgrid{grid-template-columns:repeat(3,1fr)}}
+.dc{font:inherit;text-align:left;color:#fff;background:rgba(36,40,44,.6);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:14px 14px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.dc b{display:block;font:500 18px/1.2 'Fraunces',serif;margin-bottom:6px}
+.dc span{display:block;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.76)}
+.dc:hover{border-color:#d3cfc7;background:rgba(255,255,255,.1)}
+.dc:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(211,207,199,.5)}
+.dc[aria-pressed="true"]{background:#eeede9;border-color:#eeede9;color:#24282c}
+.dc[aria-pressed="true"] span{color:#474d52}
+.dc[aria-pressed="true"] b::after{content:"✓";float:right;font:700 14px 'Instrument Sans',sans-serif}
+.more>.dnote{min-height:22px;margin:14px 0 0;font-size:13.5px;color:#d3cfc7}
+.dnote button{font:inherit;color:#fff;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.faq{margin-bottom:46px}
+.faq details{border-top:1px solid rgba(255,255,255,.22)}
+.faq details:last-of-type{border-bottom:1px solid rgba(255,255,255,.22)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:16px 30px 16px 0;font-weight:600;font-size:15px;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:#d3cfc7;transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid rgba(211,207,199,.7);outline-offset:3px;border-radius:4px}
+.faq details p{margin:0 0 16px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8);max-width:52ch}
 </style>
 </head>
 <body>
@@ -244,12 +286,26 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <video class="bgv" id="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video>
 <header class="hero"><div class="wrap">
   <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
-  <div class="frame">
-    <h1><span class="rot" id="rotv">Rent</span> your cozy home in Tbilisi.</h1>
-    <p class="lead">Rent or buy: tell us what you need and we search the city for matches.</p>
-    <div class="facts"><span>We help you find your <b class="rot" id="rotw">home</b> for free</span><span>Profitable investments</span></div>
+  <div class="intro">
+    <h1><span>Skip the listings.</span> <span>We’ll find your home in Tbilisi.</span></h1>
+    <p class="lead">Rent or buy: answer a few short questions about budget, district and must-haves. We send back a shortlist with photos or a video tour.</p>
+    <ul class="perks">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free for you</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Photos or a video tour first</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We reply 09:00–22:00, Tbilisi time</li>
+    </ul>
   </div>
-</div></header>
+</div>
+<svg class="sky" viewBox="0 0 1200 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path d="M0 92C100 90 160 82 210 66L236 56V48h8v-6h7v6h7v-6h7v6h7v-6h7v6h7v-6h7v6L318 56C360 70 410 86 480 91"/>
+  <path d="M292 48V34h12v14"/>
+  <path d="M90 90V80l7-5 7 5v10M112 88v-8l6-4 6 4v8M140 86v-9h12v9"/>
+  <path d="M480 91H1200"/>
+  <path d="M520 90Q600 66 680 90M542 90Q600 75 658 90"/>
+  <path d="M720 91C780 90 830 80 880 62 930 46 980 40 1030 42 1100 46 1150 70 1200 80"/>
+  <path d="M930 48V8M924 20h12M927 14h6"/><circle cx="930" cy="20" r="3"/>
+  <path d="M1022 42V26h36v16M1026 26A14 14 0 0 1 1054 26M1040 12V4M1037 7h6"/>
+</svg></header>
 
 <main>
 <div class="panel" id="panel">
@@ -342,7 +398,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
   <section class="step" data-title="Finish" hidden>
     <h2>Last step, almost done!</h2>
-    <div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required=""></textarea></div><label class="chk"><input name="confirm_accuracy" required="" type="checkbox" value="Yes"/><span>The information I gave is accurate. <b class="req">*</b></span></label><label class="chk"><input name="agree_future_contact" type="checkbox" value="Yes"/><span>Contact me about future rental opportunities.</span></label>
+    <fieldset><legend>Language for our messages</legend><div class="opts"><label class="opt"><input name="language" required type="radio" value="English"/><span>English</span></label><label class="opt"><input name="language" required type="radio" value="Georgian"/><span>ქართული</span></label><label class="opt"><input name="language" required type="radio" value="Russian"/><span>Русский</span></label><label class="opt"><input name="language" required type="radio" value="Other"/><span>Other</span></label></div></fieldset><div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required=""></textarea></div><label class="chk"><input name="confirm_accuracy" required="" type="checkbox" value="Yes"/><span>The information I gave is accurate. <b class="req">*</b></span></label><label class="chk"><input name="agree_future_contact" type="checkbox" value="Yes"/><span>Contact me about future rental opportunities.</span></label>
   </section>
 
   <div class="nav"><button class="btn back" id="backBtn" type="button" hidden>Back</button><button class="btn next" id="nextBtn" type="button">Continue</button></div>
@@ -367,6 +423,29 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><strong>A search built around you</strong><span><i class="ld">Rent or buy, your budget, district and must-haves. We research the market for homes that truly match, so you do not have to scroll through listings.</i><i class="sd">We research homes that truly match your needs.</i></span></div>
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Decide before you land</strong><span><i class="ld">Receive photos or a video tour first. Viewings are arranged around your arrival date, so your time in Tbilisi is spent choosing, not searching.</i><i class="sd">Photos or a video tour first, viewings on arrival.</i></span></div>
   <div class="wy rv"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><strong>Your channel, your time</strong><span><i class="ld">We write to you on WhatsApp, Telegram, Viber, Signal or e-mail, at the time of day that suits you.</i><i class="sd">WhatsApp, Telegram, Viber, Signal or e-mail.</i></span></div>
+</section>
+
+<section class="more area" id="areas" aria-labelledby="areasT">
+  <h2 id="areasT">Not sure which district?</h2>
+  <p>Tap the ones that sound like you and we add them to your request.</p>
+  <div class="dgrid">
+    <button class="dc" type="button" data-d="Vake" aria-pressed="false"><b>Vake</b><span>Leafy and upmarket, with big parks, good schools and calm streets.</span></button>
+    <button class="dc" type="button" data-d="Saburtalo" aria-pressed="false"><b>Saburtalo</b><span>Large and practical, with universities, shops and metro access.</span></button>
+    <button class="dc" type="button" data-d="Vera" aria-pressed="false"><b>Vera</b><span>Central and walkable, with cafés and older buildings near Rustaveli.</span></button>
+    <button class="dc" type="button" data-d="Sololaki / Old Tbilisi" aria-pressed="false"><b>Old Tbilisi</b><span>Carved balconies, courtyards and steep streets in the historic core.</span></button>
+    <button class="dc" type="button" data-d="Mtatsminda" aria-pressed="false"><b>Mtatsminda</b><span>On the hillside above the centre, with views over the whole city.</span></button>
+    <button class="dc" type="button" data-d="Chugureti" aria-pressed="false"><b>Chugureti</b><span>Creative and lively, close to the centre and Station Square.</span></button>
+  </div>
+  <p class="dnote" id="dnote" aria-live="polite"></p>
+</section>
+
+<section class="more faq" id="faq" aria-labelledby="faqT">
+  <h2 id="faqT">Good to know</h2>
+  <details><summary>Do I pay anything to search with you?</summary><p>No. We help you find your home for free.</p></details>
+  <details><summary>What happens after I send the form?</summary><p>An agent messages you on the app you chose, during working hours (09:00–22:00, Tbilisi time). You receive a shortlist of matching homes with photos or a video tour, then we arrange viewings.</p></details>
+  <details><summary>Can I choose a home before I arrive in Tbilisi?</summary><p>Yes. Pick “Video tour first” in the form and we plan viewings around your arrival date.</p></details>
+  <details><summary>Who sees my details?</summary><p>Only the property owners and partner agents handling your request, as you agree on the first step.</p></details>
+  <details><summary>I am short on time. Can I leave just my number?</summary><p>Yes. Press “Request a call” at the bottom of the screen, or use “Skip the rest, contact me now” once you are a few steps into the form.</p></details>
 </section>
 <div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -452,10 +531,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   var d=new Date();document.getElementById("arrival").min=d.toISOString().slice(0,10);
 
   var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches,root=document.documentElement;
-  // rotating word in headline
-  var rv=["Rent","Buy"],rn=["home","apartment"],ri=0,rotv=document.getElementById("rotv"),rotw=document.getElementById("rotw");
-  function swap(el,t){el.textContent=t;el.classList.remove("sw");void el.offsetWidth;el.classList.add("sw")}
-  if(!rm)setInterval(function(){ri++;swap(rotv,rv[ri%2]);swap(rotw,rn[ri%2])},2300);
   // pointer effects: page glow, parallax, magnetic button, panel tilt
   var cg=document.getElementById("cglow");
   if(fine&&!rm){
@@ -555,6 +630,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       next.disabled=false;next.textContent="Send my request";
     }
   }
+  // district helper cards: toggle the matching chips in the form
+  var dcs=[].slice.call(document.querySelectorAll(".dc")),dnote=document.getElementById("dnote");
+  function dbox(v){var l=f.querySelectorAll('fieldset[data-multi="district"] .mc');for(var i=0;i<l.length;i++)if(l[i].value===v)return l[i];return null}
+  function refreshD(){
+    var picked=[];
+    dcs.forEach(function(b){var x=dbox(b.dataset.d),on=!!(x&&x.checked);b.setAttribute("aria-pressed",on?"true":"false");if(on)picked.push(b.querySelector("b").textContent)});
+    dnote.textContent="";
+    if(picked.length){
+      dnote.appendChild(document.createTextNode("Added to your request: "+picked.join(", ")+". "));
+      var a=document.createElement("button");a.type="button";a.textContent="Back to the form";
+      a.onclick=function(){document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"})};
+      dnote.appendChild(a);
+    }
+  }
+  dcs.forEach(function(b){b.onclick=function(){var x=dbox(b.dataset.d);if(!x)return;x.checked=!x.checked;x.dispatchEvent(new Event("change",{bubbles:true}))}});
+  f.addEventListener("change",refreshD);
+  refreshD();
 })();
 </script>
 </body>
