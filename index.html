@@ -13,6 +13,9 @@
 <noscript><style>#splash{display:none!important}</style></noscript>
 <title>Rent or buy a home in Tbilisi – ZZEstate</title>
 <meta name="description" content="Rent or buy in Tbilisi. Tell us your budget, district and must-haves, and we send you a shortlist of matching homes with photos or a video tour.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rent or buy a home in Tbilisi – ZZEstate">
+<meta property="og:description" content="Skip the listings. Tell us your budget, district and must-haves and we send a shortlist with photos or a video tour.">
 <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9129/9129461.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,6 +360,96 @@ html.splash-on,html.splash-on body{overflow:hidden}
 /* page entrance animations wait until the curtain lifts */
 html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.splash-on .intro .lead,html.splash-on .perks,html.splash-on .panel,html.splash-on .step>*{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#splash{display:none}html.splash-on,html.splash-on body{overflow:auto}}
+
+/* one-screen app layout: no page scroll, form fills the screen */
+html,body{height:100%;overscroll-behavior:none}
+html{overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.top{flex:none;width:100%;max-width:600px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.top .brand{margin:0;justify-content:flex-start}
+main{flex:1 1 auto;min-height:0;width:100%;max-width:600px;margin:0 auto;padding:8px 16px 12px;display:flex;flex-direction:column;justify-content:center}
+.panel,#thanks{flex:1 1 auto;min-height:0;max-height:760px}
+.panel{display:flex;flex-direction:column}
+#applyForm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.prog,.nav,.safe,.skip{flex:none}
+.step{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+#thanks{overflow-y:auto}
+.nav{padding:12px 20px 14px}
+.lnk{justify-self:start;background:none;border:0;padding:2px 0;margin-top:-8px;font:inherit;font-size:13px;color:#d3cfc7;text-decoration:underline;cursor:pointer}
+.lnk:hover{color:#fff}
+
+/* bottom taskbar */
+.taskbar{flex:none;background:rgba(36,40,44,.97);border-top:1px solid rgba(255,255,255,.14);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tb{display:flex;max-width:600px;margin:0 auto}
+.tb>*{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 4px;background:none;border:0;color:#eeede9;font:600 12px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.tb>*:hover{background:rgba(255,255,255,.07)}
+.tb>*:active{background:rgba(255,255,255,.13)}
+.tb>*:focus-visible{outline:2px solid rgba(211,207,199,.7);outline-offset:-4px}
+.tb svg{width:22px;height:22px;fill:none;stroke:#d3cfc7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* bottom sheets: FAQ + districts */
+.sheet{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(14,16,18,.7);animation:fadeIn .25s}
+.sbox{position:relative;width:min(600px,100%);max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;background:#2e3338;color:#fff;border:1px solid rgba(255,255,255,.16);border-bottom:0;border-radius:18px 18px 0 0;padding:26px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:sheetUp .35s cubic-bezier(.2,.8,.2,1)}
+.sbox::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:rgba(255,255,255,.28)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.sbox h3{font:500 24px/1.15 'Fraunces',serif;letter-spacing:-.01em;margin:0 40px 12px 0}
+.sbox .sp{margin:0 0 16px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.78)}
+.sbox .faq{margin:0}
+.sbox .dnote{min-height:22px;margin:12px 0 14px;font-size:13.5px;color:#d3cfc7}
+.sbox .btn.go{margin-top:2px}
+@media(min-width:700px){.sheet{align-items:center}.sbox{border-radius:16px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:22px}.sbox::before{display:none}}
+
+/* small screens: keep every step on one screen */
+@media(max-width:520px){
+  main{padding:6px 12px 10px}
+  .top{padding-left:14px;padding-right:14px}
+  .step{padding:14px 16px 12px;gap:14px}
+  .nav{padding:10px 16px 12px}
+}
+@media(max-height:720px){
+  .step{gap:11px;padding-top:12px}
+  .opt span{padding:8px 12px;min-height:38px}
+  .in{min-height:44px;padding:10px 12px}
+  .goal span{padding:16px 10px}
+  .btn{min-height:44px;padding:11px 16px}
+  .step h2{font-size:19px}
+  legend,.fld>label{margin-bottom:5px}
+}
+
+/* colour roles: amber = the one main action, green = progress / success / online, red = errors only */
+:root{--cta:#f0b64d;--cta2:#ffcf7d;--go:#6fd19a;--bad:#ff8b7d}
+.btn.next,.btn.go{background:var(--cta);color:#1f2326}
+.btn.next:hover,.btn.go:hover{background:var(--cta2)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,182,77,.55)}70%,100%{box-shadow:0 0 0 16px rgba(240,182,77,0)}}
+.sp-go,.sp-bar{background:var(--cta)}
+.bar i{background:var(--go)}
+.chk input{accent-color:var(--cta)}
+.req{color:var(--cta)}
+.ok circle{stroke:var(--go)}.ok path{stroke:#d5f5e3}
+#thanks .wa{background:#25d366;color:#08301b}
+.tb a svg{stroke:#25d366}
+#progLabel{display:flex;justify-content:space-between;gap:10px}
+.eta{color:var(--go);font-weight:600}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(36,40,44,.55);font-size:12px;color:#eeede9;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#8c9197;flex:none}
+.live b{font-weight:600}
+.live em{font-style:normal;color:rgba(255,255,255,.68)}
+.live.on i{background:var(--go);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,209,154,.6)}70%,100%{box-shadow:0 0 0 8px rgba(111,209,154,0)}}
+@media(max-width:420px){.live em{display:none}}
+.safe{display:flex;gap:8px;align-items:flex-start}
+.safe .lk{width:14px;height:14px;flex:none;margin-top:1px;fill:none;stroke:var(--go);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recap{margin:0;padding:10px 12px;border:1px solid rgba(111,209,154,.4);background:rgba(111,209,154,.08);border-radius:8px;font-size:13.5px;line-height:1.5;color:#e6f5ec}
+.recap b{color:#fff}
+.err{margin:0;padding:8px 20px 0;font-size:13px;line-height:1.4;font-weight:600;color:var(--bad);animation:up .25s both}
+@media(max-width:520px){.err{padding:8px 16px 0}}
+.in.bad{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,139,125,.2)}
+fieldset.bad legend{color:var(--bad)}
+fieldset.bad .opt span{border-color:rgba(255,139,125,.7)}
+.chk.bad{color:#ffd9d4}
+.chk.bad input{outline:2px solid var(--bad);outline-offset:1px}
+@media(max-height:720px){textarea.in{min-height:64px}}
 </style>
 </head>
 <body>
@@ -381,28 +474,7 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
 </div>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="cglow" id="cglow" aria-hidden="true"></div>
 <video class="bgv" id="bgv" autoplay muted loop playsinline preload="none" aria-hidden="true"><source src="bg.mp4" type="video/mp4"></video>
-<header class="hero"><div class="wrap">
-  <div class="brand">ZZEstate<span class="tag">An agency that makes you feel at home</span></div>
-  <div class="intro">
-    <h1><span>Skip the listings.</span> <span>We’ll find your home in Tbilisi.</span></h1>
-    <p class="lead">Rent or buy: answer a few short questions about budget, district and must-haves. We send back a shortlist with photos or a video tour.</p>
-    <ul class="perks">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free for you</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Photos or a video tour first</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We reply 09:00–22:00, Tbilisi time</li>
-    </ul>
-  </div>
-</div>
-<svg class="sky" viewBox="0 0 1200 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-  <path d="M0 92C100 90 160 82 210 66L236 56V48h8v-6h7v6h7v-6h7v6h7v-6h7v6h7v-6h7v6L318 56C360 70 410 86 480 91"/>
-  <path d="M292 48V34h12v14"/>
-  <path d="M90 90V80l7-5 7 5v10M112 88v-8l6-4 6 4v8M140 86v-9h12v9"/>
-  <path d="M480 91H1200"/>
-  <path d="M520 90Q600 66 680 90M542 90Q600 75 658 90"/>
-  <path d="M720 91C780 90 830 80 880 62 930 46 980 40 1030 42 1100 46 1150 70 1200 80"/>
-  <path d="M930 48V8M924 20h12M927 14h6"/><circle cx="930" cy="20" r="3"/>
-  <path d="M1022 42V26h36v16M1026 26A14 14 0 0 1 1054 26M1040 12V4M1037 7h6"/>
-</svg></header>
+<header class="top"><div class="brand">ZZEstate</div><span class="live" id="live"><i></i><b>Online now</b><em>replies until 22:00</em></span></header>
 
 <main>
 <div class="panel" id="panel">
@@ -413,10 +485,10 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
   <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
   <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="click_id"><input type="hidden" name="referrer"><input type="hidden" name="landing_page"><input type="hidden" name="submitted_at"><input type="hidden" name="client_timezone"><input type="hidden" name="lead_id">
 
-  <div class="prog"><p id="progLabel">Step 1 of 9 · Contact · 11%</p><div class="bar"><i id="progBar" style="width:11%"></i></div></div>
+  <div class="prog"><p id="progLabel"><span>Step 1 of 10 · Contact</span><span class="eta">about 2 min left</span></p><div class="bar"><i id="progBar" style="width:10%"></i></div></div>
 
   <section class="step" data-title="Contact">
-    <h2>Let's get you started</h2><p class="sub">Leave your contact details first. Your wishes come next, so we can always reach you.</p>
+    <h2>Let's get you started</h2><p class="sub">Free, and it takes about 2 minutes. Contact details first, so we can always reach you.</p>
     <div class="two">
 <input autocomplete="given-name" class="in" name="name" placeholder="First name" required="" type="text"/>
 <input autocomplete="family-name" class="in" name="lastname" placeholder="Last name" required="" type="text"/>
@@ -440,12 +512,18 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
 
   <section class="step" data-title="Location" hidden>
     <h2>Where in Tbilisi?</h2>
-    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Vake"/><span>Vake</span></label><label class="opt"><input class="mc" type="checkbox" value="Saburtalo"/><span>Saburtalo</span></label><label class="opt"><input class="mc" type="checkbox" value="Vera"/><span>Vera</span></label><label class="opt"><input class="mc" type="checkbox" value="Sololaki / Old Tbilisi"/><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input class="mc" type="checkbox" value="Mtatsminda"/><span>Mtatsminda</span></label><label class="opt"><input class="mc" type="checkbox" value="Chugureti"/><span>Chugureti</span></label><label class="opt"><input class="mc" type="checkbox" value="Avlabari"/><span>Avlabari</span></label><label class="opt"><input class="mc" type="checkbox" value="Didube"/><span>Didube</span></label><label class="opt"><input class="mc" type="checkbox" value="Isani"/><span>Isani</span></label><label class="opt"><input class="mc" type="checkbox" value="Gldani"/><span>Gldani</span></label><label class="opt"><input class="mc" type="checkbox" value="Nadzaladevi"/><span>Nadzaladevi</span></label><label class="opt"><input class="mc" type="checkbox" value="Digomi"/><span>Digomi</span></label><label class="opt"><input class="mc" type="checkbox" value="Varketili"/><span>Varketili</span></label><label class="opt"><input type="checkbox" class="mc" value="Outside Tbilisi"><span>Outside Tbilisi</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Open to suggestions"/><span>Open to suggestions</span></label></div><input name="district" type="hidden"/></fieldset><fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Up to 40 m²"/><span>Up to 40 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="40–60 m²"/><span>40–60 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="60–80 m²"/><span>60–80 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="80–100 m²"/><span>80–100 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="100+ m²"/><span>100+ m²</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Any"/><span>Any</span></label></div><input name="size" type="hidden"/></fieldset>
+    <button class="lnk" id="distBtn" type="button">Not sure? See what each district is like</button>
+    <fieldset data-multi="district"><legend>Preferred districts <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Vake"/><span>Vake</span></label><label class="opt"><input class="mc" type="checkbox" value="Saburtalo"/><span>Saburtalo</span></label><label class="opt"><input class="mc" type="checkbox" value="Vera"/><span>Vera</span></label><label class="opt"><input class="mc" type="checkbox" value="Sololaki / Old Tbilisi"/><span>Sololaki / Old Tbilisi</span></label><label class="opt"><input class="mc" type="checkbox" value="Mtatsminda"/><span>Mtatsminda</span></label><label class="opt"><input class="mc" type="checkbox" value="Chugureti"/><span>Chugureti</span></label><label class="opt"><input class="mc" type="checkbox" value="Avlabari"/><span>Avlabari</span></label><label class="opt"><input class="mc" type="checkbox" value="Didube"/><span>Didube</span></label><label class="opt"><input class="mc" type="checkbox" value="Isani"/><span>Isani</span></label><label class="opt"><input class="mc" type="checkbox" value="Gldani"/><span>Gldani</span></label><label class="opt"><input class="mc" type="checkbox" value="Nadzaladevi"/><span>Nadzaladevi</span></label><label class="opt"><input class="mc" type="checkbox" value="Digomi"/><span>Digomi</span></label><label class="opt"><input class="mc" type="checkbox" value="Varketili"/><span>Varketili</span></label><label class="opt"><input type="checkbox" class="mc" value="Outside Tbilisi"><span>Outside Tbilisi</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Open to suggestions"/><span>Open to suggestions</span></label></div><input name="district" type="hidden"/></fieldset>
+  </section>
+
+    <section class="step" data-title="Home" hidden>
+    <h2>What kind of home?</h2>
+    <fieldset data-multi="property_type"><legend>Property type <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Apartment"><span>Apartment</span></label><label class="opt"><input type="checkbox" class="mc" value="House / villa"><span>House / villa</span></label><label class="opt"><input type="checkbox" class="mc" value="Townhouse"><span>Townhouse</span></label></div><input type="hidden" name="property_type"></fieldset><fieldset data-multi="size"><legend>Apartment size <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Up to 40 m²"/><span>Up to 40 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="40–60 m²"/><span>40–60 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="60–80 m²"/><span>60–80 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="80–100 m²"/><span>80–100 m²</span></label><label class="opt"><input class="mc" type="checkbox" value="100+ m²"/><span>100+ m²</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="Any"/><span>Any</span></label></div><input name="size" type="hidden"/></fieldset><fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Low (1–4)"/><span>Low (1–4)</span></label><label class="opt"><input class="mc" type="checkbox" value="Middle (5–9)"/><span>Middle (5–9)</span></label><label class="opt"><input class="mc" type="checkbox" value="High (10+)"/><span>High (10+)</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="No preference"/><span>No preference</span></label></div><input name="floor" type="hidden"/></fieldset>
   </section>
 
   <section class="step" data-title="Preferences" hidden>
     <h2>What matters to you?</h2>
-    <fieldset data-multi="property_type"><legend>Property type <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Apartment"><span>Apartment</span></label><label class="opt"><input type="checkbox" class="mc" value="House / villa"><span>House / villa</span></label><label class="opt"><input type="checkbox" class="mc" value="Townhouse"><span>Townhouse</span></label></div><input type="hidden" name="property_type"></fieldset><fieldset data-multi="floor"><legend>Preferred floor <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Low (1–4)"/><span>Low (1–4)</span></label><label class="opt"><input class="mc" type="checkbox" value="Middle (5–9)"/><span>Middle (5–9)</span></label><label class="opt"><input class="mc" type="checkbox" value="High (10+)"/><span>High (10+)</span></label><label class="opt"><input class="mc" data-excl="1" type="checkbox" value="No preference"/><span>No preference</span></label></div><input name="floor" type="hidden"/></fieldset><fieldset data-for="rent" data-multi="must_haves" data-optional="1"><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Furnished"/><span>Furnished</span></label><label class="opt"><input class="mc" type="checkbox" value="Balcony"/><span>Balcony</span></label><label class="opt"><input class="mc" type="checkbox" value="Parking"/><span>Parking</span></label><label class="opt"><input class="mc" type="checkbox" value="Air conditioning"/><span>Air conditioning</span></label><label class="opt"><input class="mc" type="checkbox" value="Elevator"/><span>Elevator</span></label><label class="opt"><input class="mc" type="checkbox" value="Pet-friendly"/><span>Pet-friendly</span></label><label class="opt"><input class="mc" type="checkbox" value="Near metro"/><span>Near metro</span></label><label class="opt"><input class="mc" type="checkbox" value="Fast internet for work"/><span>Fast internet for work</span></label></div><input name="must_haves" type="hidden"/></fieldset><fieldset data-for="buy" hidden data-multi="must_haves" data-optional=1><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Newly built"><span>Newly built</span></label><label class="opt"><input type="checkbox" class="mc" value="Fully renovated"><span>Fully renovated</span></label><label class="opt"><input type="checkbox" class="mc" value="Furnished"><span>Furnished</span></label><label class="opt"><input type="checkbox" class="mc" value="Balcony or terrace"><span>Balcony or terrace</span></label><label class="opt"><input type="checkbox" class="mc" value="Parking"><span>Parking</span></label><label class="opt"><input type="checkbox" class="mc" value="Elevator"><span>Elevator</span></label><label class="opt"><input type="checkbox" class="mc" value="Air conditioning"><span>Air conditioning</span></label><label class="opt"><input type="checkbox" class="mc" value="Garden or yard"><span>Garden or yard</span></label><label class="opt"><input type="checkbox" class="mc" value="Swimming pool"><span>Swimming pool</span></label><label class="opt"><input type="checkbox" class="mc" value="Gated complex"><span>Gated complex</span></label><label class="opt"><input type="checkbox" class="mc" value="City view"><span>City view</span></label><label class="opt"><input type="checkbox" class="mc" value="Near metro"><span>Near metro</span></label><label class="opt"><input type="checkbox" class="mc" value="Rental income potential"><span>Rental income potential</span></label></div><input type="hidden" name="must_haves"></fieldset>
+    <fieldset data-for="rent" data-multi="must_haves" data-optional="1"><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input class="mc" type="checkbox" value="Furnished"/><span>Furnished</span></label><label class="opt"><input class="mc" type="checkbox" value="Balcony"/><span>Balcony</span></label><label class="opt"><input class="mc" type="checkbox" value="Parking"/><span>Parking</span></label><label class="opt"><input class="mc" type="checkbox" value="Air conditioning"/><span>Air conditioning</span></label><label class="opt"><input class="mc" type="checkbox" value="Elevator"/><span>Elevator</span></label><label class="opt"><input class="mc" type="checkbox" value="Pet-friendly"/><span>Pet-friendly</span></label><label class="opt"><input class="mc" type="checkbox" value="Near metro"/><span>Near metro</span></label><label class="opt"><input class="mc" type="checkbox" value="Fast internet for work"/><span>Fast internet for work</span></label></div><input name="must_haves" type="hidden"/></fieldset><fieldset data-for="buy" hidden data-multi="must_haves" data-optional=1><legend>Must-haves <small>(pick any)</small></legend><div class="opts"><label class="opt"><input type="checkbox" class="mc" value="Newly built"><span>Newly built</span></label><label class="opt"><input type="checkbox" class="mc" value="Fully renovated"><span>Fully renovated</span></label><label class="opt"><input type="checkbox" class="mc" value="Furnished"><span>Furnished</span></label><label class="opt"><input type="checkbox" class="mc" value="Balcony or terrace"><span>Balcony or terrace</span></label><label class="opt"><input type="checkbox" class="mc" value="Parking"><span>Parking</span></label><label class="opt"><input type="checkbox" class="mc" value="Elevator"><span>Elevator</span></label><label class="opt"><input type="checkbox" class="mc" value="Air conditioning"><span>Air conditioning</span></label><label class="opt"><input type="checkbox" class="mc" value="Garden or yard"><span>Garden or yard</span></label><label class="opt"><input type="checkbox" class="mc" value="Swimming pool"><span>Swimming pool</span></label><label class="opt"><input type="checkbox" class="mc" value="Gated complex"><span>Gated complex</span></label><label class="opt"><input type="checkbox" class="mc" value="City view"><span>City view</span></label><label class="opt"><input type="checkbox" class="mc" value="Near metro"><span>Near metro</span></label><label class="opt"><input type="checkbox" class="mc" value="Rental income potential"><span>Rental income potential</span></label></div><input type="hidden" name="must_haves"></fieldset>
   </section>
 
   <section class="step" data-title="Lease" data-for="rent" hidden>
@@ -495,12 +573,14 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
 
   <section class="step" data-title="Finish" hidden>
     <h2>Last step, almost done!</h2>
+    <p class="recap" id="recap" hidden></p>
     <fieldset><legend>Language for our messages</legend><div class="opts"><label class="opt"><input name="language" required type="radio" value="English"/><span>English</span></label><label class="opt"><input name="language" required type="radio" value="Georgian"/><span>ქართული</span></label><label class="opt"><input name="language" required type="radio" value="Russian"/><span>Русский</span></label><label class="opt"><input name="language" required type="radio" value="Other"/><span>Other</span></label></div></fieldset><div class="fld"><label for="about">Anything else we should know?</label><textarea class="in" id="about" name="about" placeholder="Work schedule, special requests, or write 'nothing'" required=""></textarea></div><label class="chk"><input name="confirm_accuracy" required="" type="checkbox" value="Yes"/><span>The information I gave is accurate. <b class="req">*</b></span></label><label class="chk"><input name="agree_future_contact" type="checkbox" value="Yes"/><span>Contact me about future rental opportunities.</span></label>
   </section>
 
+  <p class="err" id="err" role="alert" hidden></p>
   <div class="nav"><button class="btn back" id="backBtn" type="button" hidden>Back</button><button class="btn next" id="nextBtn" type="button">Continue</button></div>
   <button class="skip" id="skipBtn" type="button" hidden>Skip the rest, contact me now</button>
-  <p class="safe">Your contact details are saved when you continue, so we can reach you even if you stop here. We reply 09:00–22:00 Tbilisi time.</p>
+  <p class="safe"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your details are saved when you continue, so we can reach you even if you stop. Only the owners and agents handling your request see them.</span></p>
 </form>
 </div>
 
@@ -516,29 +596,15 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
 </div>
 
 </main>
-<section class="more area" id="areas" aria-labelledby="areasT">
-  <h2 id="areasT">Not sure which district?</h2>
-  <p>Tap the ones that sound like you and we add them to your request.</p>
-  <div class="dgrid">
-    <button class="dc" type="button" data-d="Vake" aria-pressed="false"><b>Vake</b><span>Leafy and upmarket, with big parks, good schools and calm streets.</span></button>
-    <button class="dc" type="button" data-d="Saburtalo" aria-pressed="false"><b>Saburtalo</b><span>Large and practical, with universities, shops and metro access.</span></button>
-    <button class="dc" type="button" data-d="Vera" aria-pressed="false"><b>Vera</b><span>Central and walkable, with cafés and older buildings near Rustaveli.</span></button>
-    <button class="dc" type="button" data-d="Sololaki / Old Tbilisi" aria-pressed="false"><b>Old Tbilisi</b><span>Carved balconies, courtyards and steep streets in the historic core.</span></button>
-    <button class="dc" type="button" data-d="Mtatsminda" aria-pressed="false"><b>Mtatsminda</b><span>On the hillside above the centre, with views over the whole city.</span></button>
-    <button class="dc" type="button" data-d="Chugureti" aria-pressed="false"><b>Chugureti</b><span>Creative and lively, close to the centre and Station Square.</span></button>
-  </div>
-  <p class="dnote" id="dnote" aria-live="polite"></p>
-</section>
+<nav class="taskbar" aria-label="Help and contact"><div class="tb">
+  <button type="button" id="faqBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01"/></svg><span>Questions</span></button>
+  <button type="button" id="callBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call me back</span></button>
+  <a href="https://wa.me/995500190500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/></svg><span>WhatsApp</span></a>
+</div></nav>
 
-<section class="more faq" id="faq" aria-labelledby="faqT">
-  <h2 id="faqT">Good to know</h2>
-  <details><summary>Do I pay anything to search with you?</summary><p>No. We help you find your home for free.</p></details>
-  <details><summary>What happens after I send the form?</summary><p>An agent messages you on the app you chose, during working hours (09:00–22:00, Tbilisi time). You receive a shortlist of matching homes with photos or a video tour, then we arrange viewings.</p></details>
-  <details><summary>Can I choose a home before I arrive in Tbilisi?</summary><p>Yes. Pick “Video tour first” in the form and we plan viewings around your arrival date.</p></details>
-  <details><summary>Who sees my details?</summary><p>Only the property owners and partner agents handling your request, as you agree on the first step.</p></details>
-  <details><summary>I am short on time. Can I leave just my number?</summary><p>Yes. Press “Request a call” at the bottom of the screen, or use “Skip the rest, contact me now” once you are a few steps into the form.</p></details>
-</section>
-<div class="fab"><button class="callbtn" id="callBtn" type="button">Request a call</button><a class="wabtn" href="https://wa.me/995500190500" target="_blank" rel="noopener">WhatsApp</a></div>
+
+
+
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
   <button class="mx" id="mClose" type="button" aria-label="Close">×</button>
   <h3 id="mt">Request a call</h3>
@@ -552,8 +618,33 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
   </form>
   <p class="mok" id="mok" hidden>Thank you! We will contact you shortly.</p>
 </div></div>
-<footer>ZZEstate · Tbilisi, Georgia</footer>
 
+<div class="sheet" id="faqSheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="faqT">
+  <button class="mx" type="button" aria-label="Close">×</button>
+  <h3 id="faqT">Good to know</h3>
+  <div class="faq">
+    <details><summary>Do I pay anything to search with you?</summary><p>No. We help you find your home for free.</p></details>
+    <details><summary>What happens after I send the form?</summary><p>An agent messages you on the app you chose, during working hours (09:00–22:00, Tbilisi time). You receive a shortlist of matching homes with photos or a video tour, then we arrange viewings.</p></details>
+    <details><summary>Can I choose a home before I arrive in Tbilisi?</summary><p>Yes. Pick “Video tour first” in the form and we plan viewings around your arrival date.</p></details>
+    <details><summary>Who sees my details?</summary><p>Only the property owners and partner agents handling your request, as you agree on the first step.</p></details>
+    <details><summary>I am short on time. Can I leave just my number?</summary><p>Yes. Tap “Call me back” in the bar at the bottom, or use “Skip the rest, contact me now” once you are a few steps into the form.</p></details>
+  </div>
+</div></div>
+<div class="sheet" id="dSheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <button class="mx" type="button" aria-label="Close">×</button>
+  <h3 id="dT">Not sure which district?</h3>
+  <p class="sp">Tap the ones that sound like you and we add them to your request.</p>
+  <div class="dgrid">
+    <button class="dc" type="button" data-d="Vake" aria-pressed="false"><b>Vake</b><span>Leafy and upmarket, with big parks, good schools and calm streets.</span></button>
+    <button class="dc" type="button" data-d="Saburtalo" aria-pressed="false"><b>Saburtalo</b><span>Large and practical, with universities, shops and metro access.</span></button>
+    <button class="dc" type="button" data-d="Vera" aria-pressed="false"><b>Vera</b><span>Central and walkable, with cafés and older buildings near Rustaveli.</span></button>
+    <button class="dc" type="button" data-d="Sololaki / Old Tbilisi" aria-pressed="false"><b>Old Tbilisi</b><span>Carved balconies, courtyards and steep streets in the historic core.</span></button>
+    <button class="dc" type="button" data-d="Mtatsminda" aria-pressed="false"><b>Mtatsminda</b><span>On the hillside above the centre, with views over the whole city.</span></button>
+    <button class="dc" type="button" data-d="Chugureti" aria-pressed="false"><b>Chugureti</b><span>Creative and lively, close to the centre and Station Square.</span></button>
+  </div>
+  <p class="dnote" id="dnote" aria-live="polite"></p>
+  <button class="btn go" type="button" data-close>Done</button>
+</div></div>
 <script>
 (function(){
   var sp=document.getElementById("splash"),root=document.documentElement;
@@ -583,11 +674,11 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
     cur=i;
     all.forEach(function(s){s.hidden=s!==steps[i]});
     var st=steps[i];st.classList.remove("fwd","back");void st.offsetWidth;st.classList.add(dir);
-    document.getElementById("progLabel").textContent="Step "+(i+1)+" of "+steps.length+" · "+steps[i].dataset.title+" · "+Math.round((i+1)/steps.length*100)+"%";
+    (function(){var left=steps.length-1-i,pl=document.getElementById("progLabel");pl.textContent="";var a=document.createElement("span");a.textContent="Step "+(i+1)+" of "+steps.length+" · "+steps[i].dataset.title;var b=document.createElement("span");b.className="eta";b.textContent=left===0?"last step":left<=2?"almost done":"about "+Math.max(1,Math.round(left*12/60))+" min left";pl.appendChild(a);pl.appendChild(b)})();if(i===steps.length-1)recap();
     document.getElementById("progBar").style.width=((i+1)/steps.length*100)+"%";
     back.hidden=i===0;skipB.hidden=i<2||i>=steps.length-1;
-    next.textContent=i===steps.length-1?"Send my request":i>=steps.length-2?"Almost there →":i%2?"Nice, keep going →":"Continue";
-    document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});
+    next.textContent=i===steps.length-1?"Get my shortlist":i>=steps.length-2?"Almost there →":i%2?"Nice, keep going →":"Continue";
+    steps[i].scrollTop=0;document.querySelector(".safe").hidden=i!==0;
   }
   function sync(){
     [].forEach.call(f.querySelectorAll("fieldset[data-multi]"),function(g){
@@ -604,10 +695,11 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
     }
     sync();
   });
-  function valid(){
-    sync();
+  function valid(quiet){
+    sync();clearErr();
     var els=steps[cur].querySelectorAll("input,select,textarea");
-    for(var k=0;k<els.length;k++){if(!els[k].reportValidity())return false}
+    for(var k=0;k<els.length;k++){var el=els[k];if(el.disabled||el.type==="hidden")continue;
+      if(!el.checkValidity()){if(!quiet)showErr(el);return false}}
     return true;
   }
   back.onclick=function(){show(cur-1)};
@@ -660,7 +752,7 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
   // confetti on success
   function confetti(){
     if(rm)return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99";document.body.appendChild(c);
-    var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,col=["#d3cfc7","#eeede9","#ffffff","#8c9197","#464c52"],P=[];
+    var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,col=["#f0b64d","#6fd19a","#eeede9","#ffffff","#d3cfc7"],P=[];
     for(var k=0;k<140;k++)P.push({x:w/2,y:h*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[k%5]});
     var t0=performance.now();(function f(t){var a=t-t0;x.clearRect(0,0,w,h);P.forEach(function(p){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-a/2800);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.6);x.restore()});
       if(a<2800)requestAnimationFrame(f);else c.remove()})(t0);
@@ -702,7 +794,7 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
     var it=intent||"rent";steps=all.filter(function(x){return !x.dataset.for||x.dataset.for===it});
   }
   applyIntent();
-  f.addEventListener("change",function(e){if(e.target.name==="intent"){applyIntent();setTimeout(function(){if(cur===1&&valid())next.click()},380)}});
+  f.addEventListener("change",function(e){if(e.target.name==="intent"){applyIntent();setTimeout(function(){if(cur===1&&valid(true))next.click()},380)}});
   skipB.onclick=function(){sendForm(true)};
   function sendPartial(){
     if(partialSent)return;partialSent=true;
@@ -737,32 +829,71 @@ html.splash-on .brand,html.splash-on .brand .lt,html.splash-on .intro h1,html.sp
       }else throw new Error(j.message||"failed");
     }catch(e){
       alert("Sorry, something went wrong and your details were not sent. Please try again or message us on WhatsApp: +995500190500");
-      next.disabled=false;next.textContent="Send my request";
+      next.disabled=false;next.textContent="Get my shortlist";
     }
   }
-  // district helper cards: toggle the matching chips in the form
+  // bottom sheets (FAQ + districts)
+  var lastS=null,sheets=[].slice.call(document.querySelectorAll(".sheet"));
+  function openS(id){var el=document.getElementById(id);lastS=document.activeElement;el.hidden=false;var c=el.querySelector(".mx");c&&c.focus()}
+  function closeS(el){el.hidden=true;lastS&&lastS.focus&&lastS.focus()}
+  sheets.forEach(function(el){el.addEventListener("click",function(e){if(e.target===el||e.target.closest(".mx")||e.target.closest("[data-close]"))closeS(el)})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")sheets.forEach(function(el){if(!el.hidden)closeS(el)})});
+  document.getElementById("faqBtn").onclick=function(){openS("faqSheet")};
+  document.getElementById("distBtn").onclick=function(){openS("dSheet")};
+  // district cards toggle the matching chips in the form
   var dcs=[].slice.call(document.querySelectorAll(".dc")),dnote=document.getElementById("dnote");
   function dbox(v){var l=f.querySelectorAll('fieldset[data-multi="district"] .mc');for(var i=0;i<l.length;i++)if(l[i].value===v)return l[i];return null}
   function refreshD(){
     var picked=[];
     dcs.forEach(function(b){var x=dbox(b.dataset.d),on=!!(x&&x.checked);b.setAttribute("aria-pressed",on?"true":"false");if(on)picked.push(b.querySelector("b").textContent)});
-    dnote.textContent="";
-    if(picked.length){
-      dnote.appendChild(document.createTextNode("Added to your request: "+picked.join(", ")+". "));
-      var a=document.createElement("button");a.type="button";a.textContent="Back to the form";
-      a.onclick=function(){document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"})};
-      dnote.appendChild(a);
-    }
+    dnote.textContent=picked.length?"Added to your request: "+picked.join(", ")+".":"";
   }
   dcs.forEach(function(b){b.onclick=function(){var x=dbox(b.dataset.d);if(!x)return;x.checked=!x.checked;x.dispatchEvent(new Event("change",{bubbles:true}))}});
   f.addEventListener("change",refreshD);
   refreshD();
-  // floating call buttons: hide while the Continue button is on screen or a field is focused
-  var fab=document.querySelector(".fab"),navEl=f.querySelector(".nav"),navVis=false,typing=false;
-  function fabUpd(){fab.classList.toggle("off",navVis||typing)}
-  if("IntersectionObserver" in window&&navEl){new IntersectionObserver(function(es){navVis=es[0].isIntersecting;fabUpd()}).observe(navEl)}
-  document.addEventListener("focusin",function(e){var t=e.target;typing=/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&t.type!=="radio"&&t.type!=="checkbox";fabUpd()});
-  document.addEventListener("focusout",function(){typing=false;fabUpd()});
+  // friendly validation messages
+  var errEl=document.getElementById("err");
+  function msgFor(el){
+    if(el.validity.customError)return el.validationMessage;
+    if(el.type==="email")return "Please enter a valid e-mail address.";
+    if(el.type==="tel")return "Please enter your phone number with country code, e.g. +995 500 000 000.";
+    if(el.type==="checkbox")return el.name==="authorize_release"?"Please tick the box to agree, so we can start your search.":"Please tick the box to continue.";
+    if(el.type==="radio")return "Please choose one option.";
+    if(el.tagName==="SELECT")return "Please choose an option.";
+    if(el.type==="date")return "Please pick a date.";
+    return "Please fill in this field.";
+  }
+  function showErr(el){
+    var box=el.classList.contains("in")?el:(el.closest("fieldset")||el.closest(".chk")||el);
+    box.classList.add("bad");
+    errEl.textContent=msgFor(el);errEl.hidden=false;
+    var st=steps[cur];st.scrollTop=Math.max(0,box.offsetTop-st.offsetTop-14);
+    try{el.focus({preventScroll:true})}catch(e){}
+  }
+  function clearErr(){errEl.hidden=true;[].forEach.call(f.querySelectorAll(".bad"),function(x){x.classList.remove("bad")})}
+  f.addEventListener("input",clearErr);f.addEventListener("change",clearErr);
+
+  // recap on the last step: shows the person what we will search for
+  function recap(){
+    sync();
+    var el=document.getElementById("recap"),rent=intent!=="buy";
+    function v(n){var x=f.elements[n];return x&&!x.disabled&&x.value&&x.value!=="None selected"?x.value:""}
+    function money(n){return n==="No limit"?"no upper limit":"$"+(+n).toLocaleString("en-US")}
+    var dist=v("district"),beds=v("bedrooms"),lo=rent?v("budget_min"):v("price_min"),hi=rent?v("budget_max"):v("price_max");
+    var parts=[(rent?"Renting":"Buying")+" in "+(dist||"Tbilisi")];
+    if(beds)parts.push("Bedrooms: "+beds);
+    if(lo)parts.push(money(lo)+" – "+(hi?money(hi):"…")+(rent?" per month":""));
+    el.textContent="";var b=document.createElement("b");b.textContent="We’ll search for: ";
+    el.appendChild(b);el.appendChild(document.createTextNode(parts.join(". ")+"."));el.hidden=false;
+  }
+
+  // honest availability: Tbilisi is UTC+4, team replies 09:00-22:00
+  var live=document.getElementById("live");
+  function tick(){var h=(new Date().getUTCHours()+4)%24,on=h>=9&&h<22;
+    live.classList.toggle("on",on);live.querySelector("b").textContent=on?"Online now":"Offline";
+    live.querySelector("em").textContent=on?"replies until 22:00":"we reply from 09:00"}
+  tick();setInterval(tick,60000);
+
   // Enter / Go key on the phone keyboard moves to the next step
   f.addEventListener("keydown",function(e){var t=e.target;if(e.key==="Enter"&&t.tagName==="INPUT"&&t.type!=="checkbox"&&t.type!=="radio"){e.preventDefault();next.click()}});
 })();
